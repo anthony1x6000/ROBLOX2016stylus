@@ -1100,6 +1100,9 @@
     #game-details-play-button-container button.game-play-button-lg {
         min-height: 0;
         padding: 13px 15px;
+        /* the modern wrapper is a left-aligned flex column; 2016 centers the
+           shorter Play button within the panel */
+        align-self: center;
     }
     button.btn-common-play-game-lg:focus, button.btn-common-play-game-lg:hover,
     button[data-testid="play-button"]:focus, button[data-testid="play-button"]:hover,
