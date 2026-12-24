@@ -5669,6 +5669,10 @@
     #avatar-react-container .avatar-editor-header {
         margin-right: -4px !important;
     }
+    /* Square off the avatar tab bar (the modern tab strip has an 8px radius). */
+    #avatar-react-container #horizontal-tabs {
+        border-radius: 0 !important;
+    }
     #avatar-react-container .right-panel {
         background-color: #ffffff !important;
     }
