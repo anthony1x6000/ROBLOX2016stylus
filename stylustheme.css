@@ -2995,6 +2995,14 @@
         height: 100%;
     }
 
+    /* The 2016 equipped item is marked by its blue Wearing button.
+       Hide Roblox's modern round check badge that overlaps it. */
+    .light-theme .items-list.avatar-item-list .item-card .item-card-equipped-icon,
+    .dark-theme .items-list.avatar-item-list .item-card .item-card-equipped-icon
+    {
+        display: none !important;
+    }
+
 
     .light-theme .items-list.avatar-item-list .item-card-container .item-card-thumb-container
     {
