@@ -4412,7 +4412,11 @@
     .friends-carousel-container {
         background: white;
         padding-top: 16px;
-        height: 147px;
+        height: auto;
+    }
+    /* Let the carousel grow for the currently-playing game line under friend names */
+    .content .react-friends-carousel-container {
+        height: auto !important;
     }
     .dark-theme .friends-carousel-container {
         background: #2d2d2d87;
