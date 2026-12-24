@@ -5166,24 +5166,38 @@
     .left-nav li:has(.icon-regular-three-people) > a > span.min-width-0::after { content: "Groups"; }
     .left-nav li:has(.icon-regular-fountain-pen-nib) > a > span.min-width-0::after { content: "Blog"; }
 
-    /* Friends counter: the 2016 blue dot, not the modern pill. */
+    /* Friends counter: the old Roblox count pill instead of the modern status
+       indicator. The pill keeps the archived 2016 .notification-blue values
+       (12px radius, 12px white text, min-width 24px, 5px vertical padding);
+       the darker blue, 500 weight and roomier sides follow the supplied
+       old-Roblox reference. */
     .left-nav li:has(.foundation-web-badge) .fill {
         padding: 0 !important;
     }
-    .left-nav .foundation-web-badge {
-        width: 18px !important;
-        min-width: 18px !important;
-        height: 18px !important;
-        padding: 0 !important;
-        border-radius: 50% !important;
-        background-color: #00a2ff !important;
+    .left-nav .foundation-web-badge,
+    .left-nav .foundation-web-status-indicator {
+        box-sizing: border-box !important;
+        display: inline-flex !important;
+        width: auto !important;
+        min-width: 24px !important;
+        height: auto !important;
+        padding: 5px 9px !important;
+        border-radius: 12px !important;
+        background-color: #2d538f !important;
+        color: #ffffff !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+        line-height: 1.1 !important;
+        text-align: center !important;
+        align-items: center !important;
         justify-content: center !important;
     }
-    .left-nav .foundation-web-badge span {
+    .left-nav .foundation-web-badge span,
+    .left-nav .foundation-web-status-indicator span {
         padding: 0 !important;
-        font-size: 11px !important;
-        line-height: 18px !important;
-        color: #ffffff !important;
+        font: inherit !important;
+        line-height: inherit !important;
+        color: inherit !important;
     }
 
     /* The Plus promo card becomes the 2016 Upgrade Now button. */
