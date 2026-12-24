@@ -5290,4 +5290,17 @@
         color: #00a2ff !important;
         font-weight: 500 !important;
     }
+    /* The offline card uses text buttons rather than the in-game action row;
+       give those the same 2016 blue link treatment. */
+    [role="dialog"] .friend-tile-dropdown .friend-tile-dropdown-button {
+        background-color: transparent !important;
+        color: #00a2ff !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        line-height: 100% !important;
+    }
+    [role="dialog"] .friend-tile-dropdown .friend-tile-dropdown-button:hover,
+    [role="dialog"] .friend-tile-dropdown .friend-tile-dropdown-button:focus-visible {
+        color: #00b0ff !important;
+    }
 }
