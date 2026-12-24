@@ -3,7 +3,7 @@
 @namespace      Userstyle
 @author         anthony1x6000
 @description    Userstyle that changes the look of ROBLOX to be more faithful to what it would look like in 2016.
-@version        12.24.2026.1798135648
+@version        12.24.2026.1798136424
 @license        MIT License
 @var select profileVis 'Hide profile in nav bar?' ['block:Visible', 'none:Hidden']
 @var select displayRecommended 'Display Recommended Games at home?' ['block:Visible', 'none:Hidden']
@@ -1078,8 +1078,14 @@
 
     /* Play button changes */
     button.btn-common-play-game-lg,
+    button[data-testid="play-button"],
+    button.game-play-button-lg,
     .light-theme button.btn-common-play-game-lg,
-    .dark-theme button.btn-common-play-game-lg {
+    .light-theme button[data-testid="play-button"],
+    .light-theme button.game-play-button-lg,
+    .dark-theme button.btn-common-play-game-lg,
+    .dark-theme button[data-testid="play-button"],
+    .dark-theme button.game-play-button-lg {
     /*     position: relative; */
     /*     right: 1px; */
         width: auto;
@@ -1100,9 +1106,25 @@
         border-radius: 3px;
         color: #fff;
     }
+    /* the modern game-details wrapper sets a 60px min-height and zero
+       vertical padding on the play button; keep the 2016 53.21px button */
+    #game-details-play-button-container button[data-testid="play-button"],
+    #game-details-play-button-container button.game-play-button-lg {
+        min-height: 0;
+        padding: 13px 15px;
+        /* the modern wrapper is a left-aligned flex column; 2016 centers the
+           shorter Play button within the panel */
+        align-self: center;
+    }
     button.btn-common-play-game-lg:focus, button.btn-common-play-game-lg:hover,
+    button[data-testid="play-button"]:focus, button[data-testid="play-button"]:hover,
+    button.game-play-button-lg:focus, button.game-play-button-lg:hover,
     .light-theme button.btn-common-play-game-lg:focus, .light-theme button.btn-common-play-game-lg:hover,
+    .light-theme button[data-testid="play-button"]:focus, .light-theme button[data-testid="play-button"]:hover,
+    .light-theme button.game-play-button-lg:focus, .light-theme button.game-play-button-lg:hover,
     .dark-theme button.btn-common-play-game-lg:focus, .dark-theme button.btn-common-play-game-lg:hover,
+    .dark-theme button[data-testid="play-button"]:focus, .dark-theme button[data-testid="play-button"]:hover,
+    .dark-theme button.game-play-button-lg:focus, .dark-theme button.game-play-button-lg:hover,
     .btn-common-play-game-lg:focus, .btn-common-play-game-lg:hover {
         background-color: #3FC679;
         border-color: #3FC679;
@@ -1111,14 +1133,22 @@
         cursor: pointer;
     }
     button.btn-common-play-game-lg:active, .btn-common-play-game-lg:active,
-    .light-theme button.btn-common-play-game-lg:active, .dark-theme button.btn-common-play-game-lg:active {
+    button[data-testid="play-button"]:active, button.game-play-button-lg:active,
+    .light-theme button.btn-common-play-game-lg:active,
+    .light-theme button[data-testid="play-button"]:active,
+    .light-theme button.game-play-button-lg:active,
+    .dark-theme button.btn-common-play-game-lg:active,
+    .dark-theme button[data-testid="play-button"]:active,
+    .dark-theme button.game-play-button-lg:active {
         background-color: #3FC679;
         border-color: #3FC679;
         color: #fff;
         box-shadow: none;
     }
     /* the new button paints its own hover/press overlay on top of the green */
-    button.btn-common-play-game-lg [data-testid="foundation-web-state-layer"] {
+    button.btn-common-play-game-lg [data-testid="foundation-web-state-layer"],
+    button[data-testid="play-button"] [data-testid="foundation-web-state-layer"],
+    button.game-play-button-lg [data-testid="foundation-web-state-layer"] {
         background: none !important;
     }
     .light-theme .btn-growth-sm { /* popover join button */
@@ -1133,15 +1163,21 @@
     /* hide the play sprite so only the generated "Play" label shows. The new play
        button nests the icon inside wrapper spans, so match descendants too (issue #75) */
     button.btn-full-width span.icon-common-play,
-    .btn-common-play-game-lg span.icon-common-play {
+    .btn-common-play-game-lg span.icon-common-play,
+    button[data-testid="play-button"] span.icon-filled-play-large,
+    button.game-play-button-lg span.icon-filled-play-large {
         visibility: hidden;
     }
-    .btn-common-play-game-lg span[class^=icon-], .btn-common-play-game-lg span[class^=icon-]:hover, button.btn-common-play-game-lg span[class^=icon-], button.btn-common-play-game-lg span[class^=icon-]:hover, a.btn-common-play-game-lg span[class^=icon-], a.btn-common-play-game-lg span[class^=icon-]:hover {
+    .btn-common-play-game-lg span[class^=icon-], .btn-common-play-game-lg span[class^=icon-]:hover, button.btn-common-play-game-lg span[class^=icon-], button.btn-common-play-game-lg span[class^=icon-]:hover, a.btn-common-play-game-lg span[class^=icon-], a.btn-common-play-game-lg span[class^=icon-]:hover,
+    button[data-testid="play-button"] span.icon-filled-play-large,
+    button.game-play-button-lg span.icon-filled-play-large {
         background-size: 72px;
         width: 36px;
         height: 22px !important;
     }
-    .icon-common-play:after {
+    .icon-common-play:after,
+    button[data-testid="play-button"] .icon-filled-play-large:after,
+    button.game-play-button-lg .icon-filled-play-large:after {
         visibility: visible;
         position: relative;
         top: -2px;
