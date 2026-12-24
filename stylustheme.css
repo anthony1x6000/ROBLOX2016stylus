@@ -1410,6 +1410,25 @@
     .foundation-web-menu.nav-foundation-menu .foundation-web-menu-item {
         border-radius: 0 !important;
     }
+    /* 2016 settings/account menu hover: keep the row flat and show only the
+       blue left rule (the old .dropdown-menu hover bar without the grey fill). */
+    .foundation-web-menu.nav-foundation-menu .foundation-web-menu-item {
+        background-color: transparent !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+    .foundation-web-menu.nav-foundation-menu .foundation-web-menu-item [data-testid="foundation-web-state-layer"] {
+        display: none !important;
+    }
+    .foundation-web-menu.nav-foundation-menu .foundation-web-menu-item:hover,
+    .foundation-web-menu.nav-foundation-menu .foundation-web-menu-item:focus-visible,
+    .foundation-web-menu.nav-foundation-menu .foundation-web-menu-item:active,
+    .foundation-web-menu.nav-foundation-menu .foundation-web-menu-item[data-highlighted] {
+        background-color: transparent !important;
+        box-shadow: 4px 0 0 0 #00a2ff inset !important;
+        outline: none !important;
+    }
     .rbx-text-navbar-right.text-header {
         margin-bottom: 2px !important;
     }
