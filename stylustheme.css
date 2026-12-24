@@ -5663,6 +5663,12 @@
        The legacy avatar rules in this file push the thumbnail 21px right
        and 2px down and lay the Wear pseudo-element out inline; that is
        what clipped the icons out of their cells. */
+    /* The avatar tab bar's scroll arrow extends 12px past the catalog
+       panel while the header's right edge stops at 8px; pull the header
+       4px further so the Get More button is flush with the arrow. */
+    #avatar-react-container .avatar-editor-header {
+        margin-right: -4px !important;
+    }
     #avatar-react-container .right-panel {
         background-color: #ffffff !important;
     }
