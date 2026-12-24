@@ -5663,15 +5663,132 @@
        The legacy avatar rules in this file push the thumbnail 21px right
        and 2px down and lay the Wear pseudo-element out inline; that is
        what clipped the icons out of their cells. */
-    /* The avatar tab bar's scroll arrow extends 12px past the catalog
-       panel while the header's right edge stops at 8px; pull the header
-       4px further so the Get More button is flush with the arrow. */
-    #avatar-react-container .avatar-editor-header {
-        margin-right: -4px !important;
+    /* The tab strip's scroll arrow used to sit on the strip's right edge.
+       Give it a 1rem gap from the bar and pull the header out by the same
+       amount so Get More stays flush with the arrow. */
+    #avatar-react-container .avatar-tabs-scroller .scroller-new.next {
+        /* 30px arrow width + 1rem gap beyond the strip's right edge */
+        right: calc(-30px - 1rem) !important;
+    }
+    body #avatar-react-container .avatar-editor-header {
+        margin-right: calc(-1rem - 22px) !important;
     }
     /* Square off the avatar tab bar (the modern tab strip has an 8px radius). */
     #avatar-react-container #horizontal-tabs {
         border-radius: 0 !important;
+    }
+    /* Get More is the 2016 Play-button green, not the modern blue. */
+    #avatar-react-container .avatar-editor-header a.foundation-web-button {
+        border: 1px solid #02b757 !important;
+        border-radius: 3px !important;
+        background-color: #02b757 !important;
+        color: #fff !important;
+    }
+    #avatar-react-container .avatar-editor-header a.foundation-web-button span {
+        color: #fff !important;
+    }
+    #avatar-react-container .avatar-editor-header a.foundation-web-button:hover,
+    #avatar-react-container .avatar-editor-header a.foundation-web-button:focus,
+    #avatar-react-container .avatar-editor-header a.foundation-web-button:focus-visible,
+    #avatar-react-container .avatar-editor-header a.foundation-web-button:active {
+        border-color: #3fc679 !important;
+        background-color: #3fc679 !important;
+        color: #fff !important;
+    }
+    #avatar-react-container .avatar-editor-header a.foundation-web-button [data-testid="foundation-web-state-layer"] {
+        background: none !important;
+    }
+    /* Avatar tab dropdowns follow the 2016 customizer's category links: a flat
+       white square panel holding regular-weight blue links, with the selected
+       category on a square light-grey block instead of the modern pill. */
+    #avatar-react-container .tab-horizontal-submenu.section-content.seven-column {
+        box-sizing: border-box !important;
+        z-index: 10 !important;
+        margin-bottom: 18px !important;
+        padding: 8px 12px !important;
+        border: 1px solid #b8b8b8 !important;
+        border-top: 0 !important;
+        border-radius: 0 !important;
+        background-color: #ffffff !important;
+        box-shadow: none !important;
+        color: #191919 !important;
+        font-family: "Source Sans Pro", Arial, Helvetica, sans-serif !important;
+    }
+    #avatar-react-container .tab-horizontal-submenu > ul {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0 2px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    #avatar-react-container .tab-horizontal-submenu li:not(.text-label) {
+        box-sizing: border-box !important;
+        float: none !important;
+        display: inline-block !important;
+        height: 28px !important;
+        margin: 0 !important;
+        padding: 4px 7px !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+        color: #0055b3 !important;
+        font-family: "Source Sans Pro", Arial, Helvetica, sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 400 !important;
+        line-height: 20px !important;
+        text-decoration: none !important;
+        white-space: nowrap !important;
+        cursor: pointer !important;
+    }
+    #avatar-react-container .tab-horizontal-submenu li:not(.text-label):hover {
+        background-color: #f2f2f2 !important;
+        box-shadow: none !important;
+        text-decoration: underline !important;
+    }
+    #avatar-react-container .tab-horizontal-submenu li.active:not(.text-label) {
+        background-color: #d6d6d6 !important;
+        text-decoration: none !important;
+    }
+    #avatar-react-container .tab-horizontal-submenu .submenu-row {
+        display: flex !important;
+        align-items: center !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+    }
+    #avatar-react-container .tab-horizontal-submenu .submenu-row > .text-label {
+        box-sizing: border-box !important;
+        flex: 0 0 112px !important;
+        width: 112px !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 28px !important;
+        margin: 0 8px 0 0 !important;
+        padding: 4px 8px 4px 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        color: #191919 !important;
+        font-family: "Source Sans Pro", Arial, Helvetica, sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        line-height: 20px !important;
+        text-align: left !important;
+        cursor: default !important;
+    }
+    #avatar-react-container .tab-horizontal-submenu .submenu-row > ul {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 0 2px !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
     #avatar-react-container .right-panel {
         background-color: #ffffff !important;
