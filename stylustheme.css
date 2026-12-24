@@ -1349,7 +1349,7 @@
             .icon-nav-menu:hover {
                 background-position: -28px 0 !important;
             }
-            .btn-navigation-nav-robux-md, .btn-navigation-nav-notification-stream-md, .btn-navigation-nav-settings-md, .btn-navigation-nav-menu-md {
+            .btn-navigation-nav-robux-md, .btn-navigation-nav-notification-stream-md, .btn-uiblox-common-common-notification-bell-md, .btn-navigation-nav-settings-md, .btn-navigation-nav-menu-md {
                 background-color: transparent !important;
             }
             /* The new navbar draws the robux and settings icons as mask icons tinted with
@@ -1376,6 +1376,21 @@
             }
             .rbx-navbar-icon-group .icon-regular-gear:hover {
                 background-position: -28px -84px !important;
+            }
+            /* The old 2018 sprite's "notification" glyph is a list, not a bell;
+               keep the current bell mask and paint it white on the blue bar. */
+            .rbx-navbar-icon-group button[aria-label="Notifications"] {
+                color: #ffffff !important;
+            }
+            .rbx-navbar-icon-group .icon-regular-bell {
+                color: #ffffff !important;
+                background-color: #ffffff !important;
+            }
+            /* Fallback for the inline-SVG bell/settings variant. */
+            button[aria-label="Notifications"] svg,
+            button[aria-label="Settings"] svg {
+                color: #ffffff !important;
+                fill: currentColor !important;
             }
             /* The hamburger and the search magnifier are foundation mask icons
                too (.icon paints its --svg mask with currentColor), so they come
@@ -5018,8 +5033,45 @@
         line-height: 34px !important;
         text-align: left !important;
     }
+    /* Inner label spans carry their own weight/colour now (the account name is
+       explicitly bold); keep every row label regular like the 2016 rail. */
+    .left-nav li > a .min-width-0,
+    .left-nav li > a .min-width-0 span,
+    .left-nav li > button > span,
+    nav[aria-label="Primary"] li > a .min-width-0,
+    nav[aria-label="Primary"] li > a .min-width-0 span,
+    nav[aria-label="Primary"] li > button > span {
+        font-weight: 400 !important;
+    }
+    /* 2016 hover is a text/icon recolour, never a background pill. */
+    .left-nav li > a:hover,
+    .left-nav li > a:focus-visible,
+    .left-nav li > a:active,
+    .left-nav li > button:hover,
+    .left-nav li > button:focus-visible,
+    .left-nav li > button:active,
+    nav[aria-label="Primary"] li > a:hover,
+    nav[aria-label="Primary"] li > a:focus-visible,
+    nav[aria-label="Primary"] li > a:active,
+    nav[aria-label="Primary"] li > button:hover,
+    nav[aria-label="Primary"] li > button:focus-visible,
+    nav[aria-label="Primary"] li > button:active {
+        background-color: transparent !important;
+    }
     /* The new rows paint a grey hover overlay; the 2016 rail only recolours. */
-    .left-nav li > a > div[role="presentation"] {
+    .left-nav li > a > div[role="presentation"],
+    .left-nav li > button > div[role="presentation"],
+    .left-nav li > a [data-testid="foundation-web-state-layer"],
+    .left-nav li > button [data-testid="foundation-web-state-layer"],
+    nav[aria-label="Primary"] li > a > div[role="presentation"],
+    nav[aria-label="Primary"] li > button > div[role="presentation"] {
+        display: none !important;
+    }
+    /* The multi-account picker is a modern-only control. */
+    .left-nav button[aria-label="Switch Accounts"],
+    .left-nav button[aria-label="Switch accounts"],
+    nav[aria-label="Primary"] button[aria-label="Switch Accounts"],
+    nav[aria-label="Primary"] button[aria-label="Switch accounts"] {
         display: none !important;
     }
     .left-nav li:first-child > a {
@@ -5034,13 +5086,19 @@
         height: 28px !important;
     }
     .left-nav li:first-child .size-1000,
-    .left-nav li:first-child .size-600 {
+    .left-nav li:first-child .size-600,
+    .left-nav li:first-child .size-1800,
+    .left-nav li:first-child .thumbnail-2d-container {
         width: 30px !important;
         height: 30px !important;
     }
-    .left-nav li:first-child .size-600 img {
+    .left-nav li:first-child .size-600 img,
+    .left-nav li:first-child .size-1800 img {
         width: 100% !important;
         height: 100% !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        display: block !important;
     }
 
     /* 2016 navigation sprite: black line icons that colour on hover. */
@@ -5179,5 +5237,57 @@
         .no-gutter-ads.logged-in.left-nav-new-width, body.left-nav-new-width {
             --left-nav-reserved-width: 175px;
         }
+    }
+
+    /* Friend hover card: the new Radix popover renders a translucent modern
+       panel instead of the 2016 opaque white card. Keep the shell opaque and
+       square, and map the action row to 2016 buttons (green primary Join,
+       blue secondary Chat, blue profile link). */
+    [role="dialog"] .friend-tile-dropdown {
+        background-color: #ffffff !important;
+        border-radius: 0 !important;
+        opacity: 1 !important;
+    }
+    [role="dialog"] .friend-tile-dropdown > * {
+        background-color: #ffffff !important;
+        border: 1px solid #d5d7dd !important;
+        border-radius: 0 !important;
+        box-shadow: 0 1px 4px 0 rgba(25, 25, 25, 0.3) !important;
+        opacity: 1 !important;
+    }
+    [role="dialog"] .friend-tile-dropdown [data-testid="foundation-web-state-layer"] {
+        display: none !important;
+    }
+    [role="dialog"] .friend-tile-dropdown .in-game-friend-card-actions > button,
+    [role="dialog"] .friend-tile-dropdown a[href*="placeId="] {
+        background-color: #00a2ff !important;
+        border: 1px solid #00a2ff !important;
+        border-radius: 3px !important;
+        color: #ffffff !important;
+        font-size: 16px !important;
+        font-weight: 500 !important;
+        line-height: 100% !important;
+    }
+    [role="dialog"] .friend-tile-dropdown .in-game-friend-card-actions > button:first-of-type,
+    [role="dialog"] .friend-tile-dropdown a[href*="placeId="] {
+        background-color: #02b757 !important;
+        border-color: #02b757 !important;
+    }
+    [role="dialog"] .friend-tile-dropdown .in-game-friend-card-actions > button:hover,
+    [role="dialog"] .friend-tile-dropdown .in-game-friend-card-actions > button:focus-visible {
+        background-color: #00a2ff !important;
+        border-color: #00a2ff !important;
+        color: #ffffff !important;
+    }
+    [role="dialog"] .friend-tile-dropdown .in-game-friend-card-actions > button:first-of-type:hover,
+    [role="dialog"] .friend-tile-dropdown .in-game-friend-card-actions > button:first-of-type:focus-visible,
+    [role="dialog"] .friend-tile-dropdown a[href*="placeId="]:hover {
+        background-color: #3fc679 !important;
+        border-color: #3fc679 !important;
+        color: #ffffff !important;
+    }
+    [role="dialog"] .friend-tile-dropdown .in-game-friend-card-actions > a:not([href*="placeId="]) {
+        color: #00a2ff !important;
+        font-weight: 500 !important;
     }
 }
