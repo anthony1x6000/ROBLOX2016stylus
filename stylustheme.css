@@ -2464,18 +2464,13 @@
     div.disabled > div > span.icon-games-carousel-left {
         filter: opacity(.3);
     }
-    .scroller-new .icon-chevron-heavy-right,
-    [data-testid="game-carousel-scroll-bar"] .icon-chevron-heavy-right {
-        margin-right: 3px;
-    }
-    .light-theme .scroller-new .icon-chevron-heavy-right,
-    .light-theme [data-testid="game-carousel-scroll-bar"] .icon-chevron-heavy-right {
-        margin-left: -7px;
-    }
+    /* The new scroll bars flex-center the whole icon box, so the old
+       sprite-nudge margins would push the chevron off-center. */
     .scroller-new .icon-chevron-heavy-left,
     .scroller-new .icon-chevron-heavy-right,
     [data-testid="game-carousel-scroll-bar"] .icon-chevron-heavy-left,
     [data-testid="game-carousel-scroll-bar"] .icon-chevron-heavy-right {
+        margin: 0;
         vertical-align: middle;
         pointer-events: none;
     }
