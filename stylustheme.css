@@ -1404,11 +1404,40 @@
             .light-theme .rbx-navbar-right-search .icon-regular-magnifying-glass {
                 background-color: #ffffff !important;
             }
-    /* 2016 nav popovers are square; the Radix menu shell rounds the panel
-       and each item. */
-    .foundation-web-menu.nav-foundation-menu,
-    .foundation-web-menu.nav-foundation-menu .foundation-web-menu-item {
+    /* 2016 Radix/foundation popovers (settings, Robux, future menus):
+       square corners, no shell padding, and rows that sit flush inside the
+       panel with only the old blue left hover rule. */
+    .foundation-web-menu,
+    .foundation-web-menu .foundation-web-menu-item {
         border-radius: 0 !important;
+    }
+    .foundation-web-menu {
+        padding: 0 !important;
+    }
+    .foundation-web-menu .foundation-web-menu-section,
+    .foundation-web-menu .foundation-web-menu-label,
+    .foundation-web-menu .foundation-web-menu-separator {
+        margin: 0 !important;
+    }
+    .foundation-web-menu .foundation-web-menu-section {
+        padding: 0 !important;
+    }
+    .foundation-web-menu .foundation-web-menu-item {
+        background-color: transparent !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+    .foundation-web-menu .foundation-web-menu-item [data-testid="foundation-web-state-layer"] {
+        display: none !important;
+    }
+    .foundation-web-menu .foundation-web-menu-item:hover,
+    .foundation-web-menu .foundation-web-menu-item:focus-visible,
+    .foundation-web-menu .foundation-web-menu-item:active,
+    .foundation-web-menu .foundation-web-menu-item[data-highlighted] {
+        background-color: transparent !important;
+        box-shadow: 4px 0 0 0 #00a2ff inset !important;
+        outline: none !important;
     }
     .rbx-text-navbar-right.text-header {
         margin-bottom: 2px !important;
