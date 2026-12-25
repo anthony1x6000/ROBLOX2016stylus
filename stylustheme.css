@@ -5262,6 +5262,12 @@
     [role="dialog"] .friend-tile-dropdown [data-testid="foundation-web-state-layer"] {
         display: none !important;
     }
+    [role="dialog"] .friend-tile-dropdown .friend-tile-game-name {
+        font-weight: 400 !important;
+    }
+    [role="dialog"] .friend-tile-dropdown a[href*="/games/"] > span.shrink-0 {
+        border-radius: 0 !important;
+    }
     [role="dialog"] .friend-tile-dropdown .in-game-friend-card-actions > button,
     [role="dialog"] .friend-tile-dropdown a[href*="placeId="] {
         background-color: #00a2ff !important;
