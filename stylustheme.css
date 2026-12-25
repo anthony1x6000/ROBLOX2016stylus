@@ -1783,14 +1783,26 @@
             .rbx-navbar-icon-group .icon-regular-gear:hover {
                 background-position: -28px -84px !important;
             }
-            /* The old 2018 sprite's "notification" glyph is a list, not a bell;
-               keep the current bell mask and paint it white on the blue bar. */
+            /* Show the old 2018 notification-list sprite on the blue bar
+               instead of the modern mask bell. */
             .rbx-navbar-icon-group button[aria-label="Notifications"] {
                 color: #ffffff !important;
             }
-            .rbx-navbar-icon-group .icon-regular-bell {
+            .rbx-navbar-icon-group button[aria-label="Notifications"] .icon-regular-bell {
                 color: #ffffff !important;
-                background-color: #ffffff !important;
+                -webkit-mask-image: none !important;
+                mask-image: none !important;
+                background-color: transparent !important;
+                background-image: url(https://images.rbxcdn.com/f4000b6d03a0df7153556d2514045629-navigation_10022018.svg) !important;
+                background-repeat: no-repeat !important;
+                background-size: 56px auto !important;
+                background-position: 0 -448px !important;
+                width: 28px !important;
+                height: 28px !important;
+            }
+            .rbx-navbar-icon-group button[aria-label="Notifications"] .icon-regular-bell:hover,
+            .rbx-navbar-icon-group button[aria-label="Notifications"]:hover .icon-regular-bell {
+                background-position: -28px -448px !important;
             }
             /* Fallback for the inline-SVG bell/settings variant. */
             button[aria-label="Notifications"] svg,
