@@ -761,7 +761,8 @@
     #robux-redesign-page [data-section-type="PAYMENTS_PRODUCT_SECTION_TYPE_PERSONALIZED_BONUS"] {
         order: 2;
     }
-    /* Package group titles read Starter Kit / Super Value as in 2016 */
+    /* The plain package list is titled Starter Kit as in 2016. The bonus list
+       keeps Roblox's own title, because it introduces the bonus item. */
     #robux-redesign-page .buy-robux-content > [data-section-type] > div:first-child {
         margin: 0 !important;
     }
@@ -788,8 +789,8 @@
     #robux-redesign-page [data-section-type="PAYMENTS_PRODUCT_SECTION_TYPE_PRODUCTS_LIST"] .buy-robux-section-header::before {
         content: "Starter Kit";
     }
-    #robux-redesign-page [data-section-type="PAYMENTS_PRODUCT_SECTION_TYPE_PERSONALIZED_BONUS"] .buy-robux-section-header::before {
-        content: "Super Value";
+    #robux-redesign-page [data-section-type="PAYMENTS_PRODUCT_SECTION_TYPE_PERSONALIZED_BONUS"] .buy-robux-section-header {
+        font-size: 24px !important;
     }
     /* Flatten the modern cards so each package row is its own white card */
     #robux-redesign-page [data-section-type="PAYMENTS_PRODUCT_SECTION_TYPE_PERSONALIZED_BONUS"] > div:nth-child(2) {
@@ -801,8 +802,11 @@
         border-radius: 0 !important;
         box-shadow: none !important;
     }
+    /* Banner naming the bonus item that comes with these packages */
     #robux-redesign-page .buy-robux-page {
-        display: none !important;
+        margin: 0 0 18px !important;
+        border-radius: 0 !important;
+        box-shadow: 0 0 10px #ccc !important;
     }
     #robux-redesign-page .robux-section {
         display: block !important;
@@ -864,8 +868,22 @@
         font-weight: 400 !important;
         line-height: 28.8px !important;
     }
+    /* The headline amount already includes the bonus. Keep the struck-out base
+       amount so "1,500 + 300 more" is not read as 1,800. */
     #robux-redesign-page [data-product-id] [data-testid="robux-amount-column"] > div:nth-child(2) {
+        display: block !important;
+        margin: 0 0 0 5px !important;
+        padding: 0 !important;
+    }
+    #robux-redesign-page [data-product-id] [data-testid="robux-amount-column"] > div:nth-child(2) > :not(:last-child) {
         display: none !important;
+    }
+    #robux-redesign-page [data-product-id] [data-testid="robux-amount-column"] > div:nth-child(2) > span:last-child {
+        color: #757575 !important;
+        font-size: 18px !important;
+        font-weight: 400 !important;
+        line-height: 28.8px !important;
+        text-decoration: line-through !important;
     }
     #robux-redesign-page [data-product-id] .robux-amount-icon {
         display: inline-block !important;
