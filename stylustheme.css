@@ -4614,12 +4614,16 @@
         height: 100%;
     }
     
-    /* Home page rows: the carousel is a fixed 250px box. This overrides the
-       reverted "fit the cards" row growth, so the row never stretches. */
+    /* Home page rows: the carousel is a fixed 250px box. Size the inner
+       scroller to its content too, so Roblox measures the overflow and
+       renders the next arrow on rows with a few wide tiles. */
+    .home-page-games-list.wide-game-tile-list .horizontally-scrollable {
+        width: max-content;
+    }
     .game-carousel.wide-game-tile-carousel.home-page-carousel {
-        width: var(--home-feed-width);
+        width: max-content;
         height: 250px !important;
-        overflow-x: hidden;
+        overflow: visible;
     }
 
     /* New games interface patch : 001  */
