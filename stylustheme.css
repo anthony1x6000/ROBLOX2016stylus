@@ -5677,6 +5677,10 @@
     #avatar-react-container #horizontal-tabs {
         border-radius: 0 !important;
     }
+    /* Give the Recent > Recently Added breadcrumb room below the tab bar. */
+    #avatar-react-container .breadcrumb-container {
+        padding: 10px 0 !important;
+    }
     /* Get More is the 2016 Play-button green, not the modern blue. */
     #avatar-react-container .avatar-editor-header a.foundation-web-button {
         border: 1px solid #02b757 !important;
