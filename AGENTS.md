@@ -24,7 +24,7 @@ localStorage.setItem("theme", JSON.stringify(saved)); location.reload();
 ```
 Widths 100/50/25% of original 100% (not 25% of 50%); 1920→1920/960/480; 480 below README min 1024. At 25% and 50% widths, the agent itself reviews the site and makes changes to polish the look; do not spawn a subagent for this responsive review. Heights 100/50%; 1080→1080/540. Say unverified+why. Button and functionality preservation applies at every width and height, not only these check sizes.
 
-At 50% width, 25% width, and 50% height, compare against Wayback Machine when a 2016 reference exists: open live `www.roblox.com` with PR CSS at the test viewport and open the Wayback 2016 reference at the same viewport; compare side by side, then adjust PR CSS so the live layout/look runs parallel to the reference at that viewport. Do all three viewport tests: 50% width, 25% width, and 50% height. Record before/after/source screenshots at matching viewport sizes.
+At 50% width, 25% width, and 50% height, compare against Wayback Machine when a 2016 reference exists: open live `www.roblox.com` with PR CSS at the test viewport and open the Wayback 2016 reference at the same viewport; compare side by side, then adjust PR CSS so the live layout/look runs parallel to the reference at that viewport. Do all three viewport tests: 50% width, 25% width, and 50% height. Record before/after/source screenshots at matching viewport sizes. At smaller widths the 2016 site may itself be broken; treat Wayback as a reference, not a 1:1 target, and prioritize a polished result over matching the old layout.
 
 Before any PR, spawn subagent: review, compare after vs source screenshots, give input; address findings or explain in PR. This does not replace the agent's own 25%/50% polish pass.
 
