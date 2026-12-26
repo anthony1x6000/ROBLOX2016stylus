@@ -6495,8 +6495,23 @@
     }
     @media (max-width: 767px) {
         .user-profile-header-info {
-            flex-wrap: wrap !important;
-            gap: 10px !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            gap: 8px !important;
+            height: auto !important;
+        }
+        .user-profile-header-info > div:first-child {
+            flex-direction: column !important;
+            align-items: center !important;
+            gap: 8px !important;
+        }
+        .user-profile-header-info .user-profile-header-details-avatar-container {
+            width: 102px !important;
+            height: 102px !important;
+        }
+        .user-profile-header-info .flex.flex-col.min-width-0 {
+            margin-top: 0 !important;
+            align-items: center !important;
         }
         .user-profile-header > .flex-nowrap.gap-small.flex {
             grid-row: auto !important;
@@ -6505,6 +6520,49 @@
             background: #fff !important;
             box-shadow: 0 1px 4px 0 rgba(25,25,25,0.3) !important;
             gap: 20px !important;
+            justify-content: center !important;
+        }
+        .user-profile-header > .buttons-show-on-mobile {
+            align-items: stretch !important;
+            padding: 0 15px 15px !important;
+            background: #fff !important;
+            box-shadow: 0 1px 4px 0 rgba(25,25,25,0.3) !important;
+        }
+        .user-profile-header > .buttons-show-on-mobile > div {
+            width: 100% !important;
+            justify-content: stretch !important;
+        }
+        .user-profile-header > .buttons-show-on-mobile .button-container {
+            width: 100% !important;
+            gap: 0 !important;
+        }
+        .user-profile-header > .buttons-show-on-mobile .button-container button,
+        .user-profile-header > .buttons-show-on-mobile .button-container a.foundation-web-button {
+            flex: 1 1 0 !important;
+        }
+        .user-profile-header > .buttons-show-on-mobile .button-container button + button {
+            border-left: 0 !important;
+        }
+        .user-profile-header > .buttons-show-on-mobile .button-container + div {
+            top: 124px !important;
+            right: 12px !important;
+        }
+        .profile-currently-wearing .css-1jynqc0-carouselContainer {
+            height: auto !important;
+        }
+        .profile-currently-wearing .css-1i465w8-carousel {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            height: 95px !important;
+            max-height: 95px !important;
+            gap: 10px !important;
+            padding: 0 0 0 8px !important;
+        }
+        .profile-currently-wearing [class*="carouselItem"] {
+            flex: 0 0 85px !important;
+            width: 85px !important;
+            height: 85px !important;
         }
         .profile-store .css-1i465w8-carousel,
         .profile-collections .css-1i465w8-carousel {
@@ -7941,13 +7999,26 @@ body:has(#avatar-react-container) .avatar-back {
     .dark-theme .profile-communities h2::before {
         color: #e3e3e3 !important;
     }
-    .dark-theme .user-profile-header-info .buttons-show-on-desktop button {
+    .dark-theme .user-profile-header-info .buttons-show-on-desktop button,
+    .dark-theme .user-profile-header-info .buttons-show-on-desktop a.foundation-web-button,
+    .dark-theme .user-profile-header > .buttons-show-on-mobile button,
+    .dark-theme .user-profile-header > .buttons-show-on-mobile a.foundation-web-button,
+    .dark-theme .user-profile-header-info .buttons-show-on-desktop .foundation-web-icon-button,
+    .dark-theme .user-profile-header > .buttons-show-on-mobile .foundation-web-icon-button {
         background: #232323 !important;
         border-color: #4a4a4a !important;
         color: #e3e3e3 !important;
     }
-    .dark-theme .user-profile-header-info .buttons-show-on-desktop button span {
+    .dark-theme .user-profile-header-info .buttons-show-on-desktop button span,
+    .dark-theme .user-profile-header-info .buttons-show-on-desktop a.foundation-web-button span,
+    .dark-theme .user-profile-header > .buttons-show-on-mobile button span,
+    .dark-theme .user-profile-header > .buttons-show-on-mobile a.foundation-web-button span {
         color: #e3e3e3 !important;
+    }
+    .dark-theme .user-profile-header-info .buttons-show-on-desktop .foundation-web-icon-button .icon,
+    .dark-theme .user-profile-header > .buttons-show-on-mobile .foundation-web-icon-button .icon {
+        color: #e3e3e3 !important;
+        background-color: #e3e3e3 !important;
     }
     .dark-theme .profile-store .item-card-name,
     .dark-theme .profile-collections .item-card-name,
