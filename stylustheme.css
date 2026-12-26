@@ -5823,13 +5823,18 @@
         width: 128px !important;
         height: 128px !important;
         margin-right: 0 !important;
-        border-radius: 0 !important;
+        border-radius: 50% !important;
+        overflow: hidden !important;
     }
     .user-profile-header-info .user-profile-header-details-avatar-container .avatar-card-image {
-        border-radius: 0 !important;
+        border-radius: 50% !important;
         border: 1px solid #c5c5c5 !important;
         box-shadow: none !important;
         background: #fff !important;
+    }
+    /* The 2016 avatar has no presence badge. */
+    .user-profile-header-info .avatar-status {
+        display: none !important;
     }
     .user-profile-header-info .text-heading-large {
         font-size: 24px !important;
@@ -6048,11 +6053,21 @@
         font-weight: 400 !important;
         line-height: 20px !important;
         white-space: pre-wrap !important;
+        -webkit-line-clamp: 3 !important;
     }
     .user-profile-header > div:nth-child(3) .more-btn {
+        position: absolute !important;
+        right: 15px !important;
+        bottom: 52px !important;
+        background: linear-gradient(to right, rgba(255,255,255,0), #fff 50px) !important;
         color: #00a2ff !important;
-        font-size: 14px !important;
+        font-size: 0 !important;
         font-weight: 400 !important;
+    }
+    .user-profile-header > div:nth-child(3) .more-btn::after {
+        content: "Read More" !important;
+        font-size: 14px !important;
+        color: #00a2ff !important;
     }
     .user-profile-header > div:nth-child(3)::after {
         content: "Report Abuse" !important;
@@ -6162,7 +6177,7 @@
         order: 6 !important;
         width: 100% !important;
         height: 300px !important;
-        background: #0074bd !important;
+        background: #3a7398 !important;
         padding: 20px !important;
         box-sizing: border-box !important;
         overflow: hidden !important;
@@ -6264,9 +6279,12 @@
         white-space: nowrap !important;
         overflow: hidden !important;
         text-overflow: ellipsis !important;
-        color: #0055b3 !important;
+        color: #757575 !important;
         font-size: 14px !important;
         font-weight: 400 !important;
+    }
+    .profile-store .item-card-name:hover {
+        color: #00a2ff !important;
     }
     .profile-store .item-card-price {
         display: none !important;
@@ -6326,9 +6344,12 @@
         white-space: nowrap !important;
         overflow: hidden !important;
         text-overflow: ellipsis !important;
-        color: #0055b3 !important;
+        color: #757575 !important;
         font-size: 14px !important;
         font-weight: 400 !important;
+    }
+    .profile-collections .item-card-name:hover {
+        color: #00a2ff !important;
     }
     .profile-collections .item-card-price {
         display: none !important;
@@ -6361,7 +6382,10 @@
     .profile-content > .profile-carousel .css-1i465w8-carousel {
         height: auto !important;
         padding: 0 !important;
-        gap: 14px !important;
+        gap: 20px !important;
+    }
+    .profile-content > .profile-carousel [class*="carouselItem"] {
+        width: 140px !important;
     }
     .profile-content > .profile-carousel .css-17g81zd-collectionCarouselContainer {
         gap: 8px !important;
@@ -6380,18 +6404,27 @@
         box-shadow: 0 1px 4px 0 rgba(25,25,25,0.3) !important;
         border-radius: 3px !important;
         overflow: hidden !important;
-        width: 150px !important;
+        width: 140px !important;
         height: auto !important;
     }
     .profile-content > .profile-carousel .base-tile-thumbnail {
+        width: 140px !important;
+        height: 140px !important;
         border-radius: 3px 3px 0 0 !important;
     }
+    .profile-content > .profile-carousel .base-tile-thumbnail img {
+        width: 140px !important;
+        height: 140px !important;
+    }
     .profile-content > .profile-carousel .base-tile-title {
-        color: #0055b3 !important;
+        color: #757575 !important;
         font-size: 12px !important;
         font-weight: 400 !important;
         line-height: 1.1em !important;
         padding: 3px 6px 0 !important;
+    }
+    .profile-content > .profile-carousel .base-tile-title:hover {
+        color: #00a2ff !important;
     }
     .profile-content > .profile-carousel .base-tile-metadata {
         color: #757575 !important;
@@ -6425,7 +6458,10 @@
     .profile-communities .css-1i465w8-carousel {
         height: auto !important;
         padding: 0 !important;
-        gap: 14px !important;
+        gap: 20px !important;
+    }
+    .profile-communities [class*="carouselItem"] {
+        width: 140px !important;
     }
     .profile-communities .css-17g81zd-collectionCarouselContainer {
         gap: 8px !important;
@@ -6441,21 +6477,31 @@
     }
     .profile-communities .base-tile {
         background: #fff !important;
-        box-shadow: 0 1px 4px 0 rgba(25,25,25,0.3) !important;
+        border: 1px solid #b8b8b8 !important;
+        box-shadow: none !important;
         border-radius: 3px !important;
         overflow: hidden !important;
-        width: 150px !important;
+        width: 140px !important;
         height: auto !important;
     }
     .profile-communities .base-tile-thumbnail {
+        width: 140px !important;
+        height: 140px !important;
         border-radius: 3px 3px 0 0 !important;
     }
+    .profile-communities .base-tile-thumbnail img {
+        width: 140px !important;
+        height: 140px !important;
+    }
     .profile-communities .base-tile-title {
-        color: #0055b3 !important;
+        color: #757575 !important;
         font-size: 12px !important;
         font-weight: 400 !important;
         line-height: 1.1em !important;
         padding: 3px 6px 0 !important;
+    }
+    .profile-communities .base-tile-title:hover {
+        color: #00a2ff !important;
     }
     .profile-communities .base-tile-metadata {
         color: #757575 !important;
@@ -6481,8 +6527,8 @@
         .profile-collections .css-1i465w8-carousel {
             flex-wrap: wrap !important;
             gap: 0 !important;
-            max-height: 170px !important;
-            overflow: hidden !important;
+            max-height: none !important;
+            overflow: visible !important;
         }
         .profile-store [class*="carouselItem"],
         .profile-collections [class*="carouselItem"] {
@@ -6499,9 +6545,24 @@
             width: 140px !important;
             margin: 0 auto !important;
         }
-        .profile-communities .css-1i465w8-carousel,
-        .profile-content > .profile-carousel .css-1i465w8-carousel {
+        .profile-communities .css-1i465w8-carousel {
             overflow-x: auto !important;
+        }
+        .profile-content > .profile-carousel .css-1i465w8-carousel {
+            flex-wrap: wrap !important;
+            gap: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+        .profile-content > .profile-carousel [class*="carouselItem"] {
+            width: 25% !important;
+        }
+        .profile-content > .profile-carousel .base-tile {
+            margin: 0 auto !important;
+        }
+        /* The floating chat bar covers profile content below desktop widths. */
+        body:has(.profile-platform-container) .react-chat-root {
+            display: none !important;
         }
     }
     @media (max-width: 767px) {
@@ -6510,6 +6571,7 @@
             align-items: center !important;
             gap: 12px !important;
             height: auto !important;
+            box-shadow: none !important;
         }
         .user-profile-header-info > div:first-child {
             flex-direction: column !important;
@@ -6577,7 +6639,8 @@
         }
         .profile-store .css-1i465w8-carousel,
         .profile-collections .css-1i465w8-carousel {
-            max-height: 115px !important;
+            max-height: none !important;
+            overflow: visible !important;
         }
         .profile-store [class*="carouselItem"],
         .profile-collections [class*="carouselItem"] {
@@ -6605,8 +6668,8 @@
         .profile-content > .profile-carousel .css-1i465w8-carousel {
             flex-wrap: wrap !important;
             gap: 0 !important;
-            max-height: 115px !important;
-            overflow: hidden !important;
+            max-height: none !important;
+            overflow: visible !important;
         }
         .profile-content > .profile-carousel [class*="carouselItem"] {
             width: 33.33333% !important;
@@ -8035,6 +8098,9 @@ body:has(#avatar-react-container) .avatar-back {
     .dark-theme .profile-communities h2::before {
         color: #e3e3e3 !important;
     }
+    .dark-theme .user-profile-header > div:nth-child(3) .more-btn {
+        background: linear-gradient(to right, rgba(45,45,45,0), #2d2d2d 50px) !important;
+    }
     .dark-theme .user-profile-header-info .buttons-show-on-desktop button,
     .dark-theme .user-profile-header-info .buttons-show-on-desktop a.foundation-web-button,
     .dark-theme .user-profile-header > .buttons-show-on-mobile button,
@@ -8060,12 +8126,15 @@ body:has(#avatar-react-container) .avatar-back {
     .dark-theme .profile-collections .item-card-name,
     .dark-theme .profile-content > .profile-carousel .base-tile-title,
     .dark-theme .profile-communities .base-tile-title {
-        color: #5eb8ff !important;
+        color: #b8b8b8 !important;
     }
     .dark-theme .profile-communities .base-tile,
     .dark-theme .profile-content > .profile-carousel .base-tile {
         background: #2d2d2d !important;
         box-shadow: none !important;
+    }
+    .dark-theme .profile-communities .base-tile {
+        border-color: #4a4a4a !important;
     }
     .dark-theme .profile-communities .base-tile-metadata,
     .dark-theme .profile-content > .profile-carousel .base-tile-metadata {
@@ -8074,6 +8143,17 @@ body:has(#avatar-react-container) .avatar-back {
     .dark-theme .profile-store .item-card-thumb-container,
     .dark-theme .profile-collections .item-card-thumb-container {
         border-color: #4a4a4a !important;
+    }
+    .dark-theme .currently-wearing-avatar-with-background .profile-avatar-left {
+        background-color: #2d2d2d !important;
+    }
+    .dark-theme .currently-wearing-avatar-with-background .avatar-toggle-button button {
+        background: #232323 !important;
+        border-color: #4a4a4a !important;
+        color: #e3e3e3 !important;
+    }
+    .dark-theme .currently-wearing-avatar-with-background .avatar-toggle-button button span {
+        color: #e3e3e3 !important;
     }
     /* Avatar Customizer */
     .dark-theme:has(#avatar-react-container),
