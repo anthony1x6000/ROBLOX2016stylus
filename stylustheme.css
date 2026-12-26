@@ -1273,9 +1273,12 @@
         right: 0;
         bottom: 0;
         left: 0;
-        background: radial-gradient(transparent,rgba(0, 0, 0, 0));
+        /* The 2026 profile CSS chunk re-adds the hover's radial vignette on
+           .profile-experiences and .profile-favorite-experiences cards with
+           higher specificity; keep the overlay transparent everywhere. */
+        background-image: none !important;
         transition: opacity .3s cubic-bezier(0, -0.01, 1, 1);
-        opacity: 0;
+        opacity: 0 !important;
     }
 
     .light-theme .section-content.remove-panel {
@@ -2791,13 +2794,6 @@
 
 
     .game-card-container thumbnail-2d .game-card-thumb, .game-card-thumb-container .game-card-thumb
-    {
-        border-radius: 0px;
-    }
-
-
-
-    .game-card-thumb-container:before
     {
         border-radius: 0px;
     }
