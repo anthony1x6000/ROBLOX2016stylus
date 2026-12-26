@@ -3215,6 +3215,13 @@
     {
         box-shadow: inset 4px 0 0 0 #00a2ff
     }
+    /* The 2026 ::before bar replaces the inset shadow; keep the 2016 blue. */
+    .light-theme .category-tabs .menu-vertical .menu-option:hover::before,
+    .light-theme .category-tabs .menu-vertical .menu-option:focus::before,
+    .light-theme .category-tabs .menu-vertical .menu-option:active::before,
+    .light-theme .category-tabs .menu-vertical .menu-option.active::before {
+        background-color: #00a2ff !important;
+    }
 
     .light-theme .input-group-btn .input-dropdown-btn
     {
