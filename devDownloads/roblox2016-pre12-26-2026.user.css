@@ -3,7 +3,7 @@
 @namespace      Userstyle
 @author         anthony1x6000
 @description    Userstyle that changes the look of ROBLOX to be more faithful to what it would look like in 2016.
-@version        12.26.2026.1798260297
+@version        12.26.2026.1798261754
 @license        MIT License
 @var select profileVis 'Hide profile in nav bar?' ['block:Visible', 'none:Hidden']
 @var select displayRecommended 'Display Recommended Games at home?' ['block:Visible', 'none:Hidden']
@@ -5298,6 +5298,28 @@
         width: max-content;
         height: 250px !important;
         overflow: visible;
+    }
+    /* Home page rows: the scroll window is 247px tall, which clips the card's
+       hover shadow at the bottom. Give the window 9px of extra paint room and
+       pull the next row back up with a matching negative margin. */
+    .home-page-games-list .clearfix.horizontal-scroll-window {
+        height: 256px;
+        margin-bottom: -9px;
+    }
+    /* Wide game tiles can be taller than the 247px row at some widths (the
+       card is 272px at 1600px), so give that row enough room for the card and
+       its shadow. The wrapper's fixed 344.6px height is raised by 5px and the
+       next row is pulled back up by the same 5px. */
+    .home-page-games-list.wide-game-tile-list .clearfix.horizontal-scroll-window {
+        height: 288px;
+        margin-bottom: -41px;
+    }
+    .home-page-games-list.wide-game-tile-list.horizontal-scroller {
+        margin-bottom: 0;
+    }
+    .game-sort-carousel-wrapper:has(.home-page-games-list.wide-game-tile-list) {
+        height: 349.6px;
+        margin-bottom: -5px;
     }
 
     /* New games interface patch : 001  */
