@@ -1,10 +1,16 @@
 name: ROBLOX 2016 dev workflow
 
+# Publishes main's stylesheet to the downloads branch. It does not test pull
+# requests, so it must not run for them.
 on:
   push:
+    branches: [main]
     paths:
       - stylustheme.css
   workflow_dispatch:
+
+concurrency:
+  group: publish-downloads
 
 jobs:
   build:
