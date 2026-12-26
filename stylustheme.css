@@ -5797,6 +5797,7 @@
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
         column-gap: 0 !important;
         row-gap: 0 !important;
+        position: relative !important;
     }
     .profile-platform-container > div > .sg-system-feedback {
         grid-column: 1 / -1 !important;
@@ -5866,7 +5867,9 @@
     }
     /* 2016 grey buttons. */
     .user-profile-header-info .buttons-show-on-desktop button,
-    .user-profile-header-info .buttons-show-on-desktop a.foundation-web-button {
+    .user-profile-header-info .buttons-show-on-desktop a.foundation-web-button,
+    .user-profile-header > .buttons-show-on-mobile button,
+    .user-profile-header > .buttons-show-on-mobile a.foundation-web-button {
         width: auto !important;
         flex: 0 0 auto !important;
         height: auto !important;
@@ -5882,15 +5885,21 @@
         line-height: 100% !important;
     }
     .user-profile-header-info .buttons-show-on-desktop button:hover,
-    .user-profile-header-info .buttons-show-on-desktop a.foundation-web-button:hover {
+    .user-profile-header-info .buttons-show-on-desktop a.foundation-web-button:hover,
+    .user-profile-header > .buttons-show-on-mobile button:hover,
+    .user-profile-header > .buttons-show-on-mobile a.foundation-web-button:hover {
         box-shadow: 0 1px 3px rgba(150,150,150,0.74) !important;
     }
     .user-profile-header-info .buttons-show-on-desktop button > div:first-child,
-    .user-profile-header-info .buttons-show-on-desktop a.foundation-web-button > div:first-child {
+    .user-profile-header-info .buttons-show-on-desktop a.foundation-web-button > div:first-child,
+    .user-profile-header > .buttons-show-on-mobile button > div:first-child,
+    .user-profile-header > .buttons-show-on-mobile a.foundation-web-button > div:first-child {
         background: transparent !important;
     }
-    .user-profile-header-info .buttons-show-on-desktop button span,
-    .user-profile-header-info .buttons-show-on-desktop a.foundation-web-button span {
+    .user-profile-header-info .buttons-show-on-desktop button > span:not(.icon),
+    .user-profile-header-info .buttons-show-on-desktop a.foundation-web-button > span:not(.icon),
+    .user-profile-header > .buttons-show-on-mobile button > span:not(.icon),
+    .user-profile-header > .buttons-show-on-mobile a.foundation-web-button > span:not(.icon) {
         width: auto !important;
         height: auto !important;
         color: #191919 !important;
@@ -5898,16 +5907,76 @@
         font-weight: 400 !important;
         line-height: 16px !important;
     }
-    .user-profile-header-info .button-container {
+    .user-profile-header-info .button-container,
+    .user-profile-header > .buttons-show-on-mobile .button-container {
         width: auto !important;
         flex: 0 0 auto !important;
     }
-    /* Hide the modern "Add trusted friend" button and the extra icon button. */
-    .user-profile-header-info .button-container button + button {
-        display: none !important;
+    /* Keep the header actions flush with the card's right edge. */
+    .user-profile-header-info {
+        position: relative !important;
     }
-    .user-profile-header-info .buttons-show-on-desktop .foundation-web-icon-button {
-        display: none !important;
+    .user-profile-header-info .buttons-show-on-desktop {
+        width: auto !important;
+        min-width: 0 !important;
+        margin-left: auto !important;
+        margin-top: 79px !important;
+        align-self: flex-start !important;
+    }
+    .user-profile-header-info .buttons-show-on-desktop > div {
+        width: auto !important;
+        min-width: 0 !important;
+        justify-content: flex-end !important;
+    }
+    /* The 2016 "..." menu sits at the top-right of the header card. */
+    .user-profile-header-info .buttons-show-on-desktop .button-container + div {
+        position: absolute !important;
+        top: 12px !important;
+        right: 12px !important;
+        width: auto !important;
+        height: auto !important;
+    }
+    .user-profile-header-info .buttons-show-on-desktop .foundation-web-icon-button,
+    .user-profile-header > .buttons-show-on-mobile .foundation-web-icon-button {
+        width: 32px !important;
+        height: 32px !important;
+        padding: 0 !important;
+        background: #fff !important;
+        border: 1px solid #b8b8b8 !important;
+        border-radius: 3px !important;
+        color: #191919 !important;
+    }
+    .user-profile-header-info .buttons-show-on-desktop .foundation-web-icon-button > div:first-child,
+    .user-profile-header > .buttons-show-on-mobile .foundation-web-icon-button > div:first-child {
+        background: transparent !important;
+    }
+    /* Add Friend is the rightmost action; Add trusted friend sits to its left. */
+    .user-profile-header-info .buttons-show-on-desktop .button-container button:first-child,
+    .user-profile-header > .buttons-show-on-mobile .button-container button:first-child {
+        order: 2 !important;
+    }
+    .user-profile-header-info .buttons-show-on-desktop .button-container button + button,
+    .user-profile-header > .buttons-show-on-mobile .button-container button + button {
+        order: 1 !important;
+    }
+    /* Mobile actions: 2016 grey buttons, flush right. */
+    .user-profile-header > .buttons-show-on-mobile {
+        grid-column: 1 / -1 !important;
+        order: 2 !important;
+        align-items: flex-end !important;
+        padding: 0 15px 15px !important;
+        box-sizing: border-box !important;
+    }
+    .user-profile-header > .buttons-show-on-mobile > div {
+        width: auto !important;
+        justify-content: flex-end !important;
+    }
+    .user-profile-header > .buttons-show-on-mobile .button-container + div {
+        position: absolute !important;
+        top: 12px !important;
+        right: 12px !important;
+        width: auto !important;
+        height: auto !important;
     }
     /* Counts row */
     .user-profile-header > .flex-nowrap.gap-small.flex {
@@ -6055,21 +6124,27 @@
         transform: scale(1.3);
     }
     .currently-wearing-avatar-with-background .avatar-toggle-button button {
-        width: 24px !important;
-        height: 28px !important;
-        padding: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        min-height: 32px !important;
+        padding: 9px 9px !important;
         background: #fff !important;
         border: 1px solid #b8b8b8 !important;
         border-radius: 3px !important;
         color: #191919 !important;
-        font-size: 12px !important;
+        font-size: 18px !important;
+        font-weight: 400 !important;
+        line-height: 100% !important;
     }
     .currently-wearing-avatar-with-background .avatar-toggle-button button > div:first-child {
         background: transparent !important;
     }
     .currently-wearing-avatar-with-background .avatar-toggle-button button span {
         color: #191919 !important;
-        font-size: 12px !important;
+        font-size: 18px !important;
+        font-weight: 400 !important;
+        line-height: 100% !important;
+        padding: 0 !important;
     }
     .profile-currently-wearing .css-1jynqc0-carouselContainer {
         grid-column: 2 !important;
@@ -6379,6 +6454,91 @@
     }
     .friends-carousel-0-friends {
         display: none !important;
+    }
+    /* Responsive profile: 2016 breakpoints (991px, 767px, 543px). */
+    @media (max-width: 991px) {
+        .profile-platform-container {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+        }
+        .profile-platform-container > div {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        .profile-store .css-1i465w8-carousel,
+        .profile-collections .css-1i465w8-carousel {
+            flex-wrap: wrap !important;
+            gap: 0 !important;
+            max-height: 170px !important;
+            overflow: hidden !important;
+        }
+        .profile-store [class*="carouselItem"],
+        .profile-collections [class*="carouselItem"] {
+            width: 25% !important;
+        }
+        .profile-store .item-card,
+        .profile-store .item-card-container,
+        .profile-store .item-card-link,
+        .profile-store .item-card-link > div,
+        .profile-collections .item-card,
+        .profile-collections .item-card-container,
+        .profile-collections .item-card-link,
+        .profile-collections .item-card-link > div {
+            width: 140px !important;
+            margin: 0 auto !important;
+        }
+        .profile-communities .css-1i465w8-carousel,
+        .profile-content > .profile-carousel .css-1i465w8-carousel {
+            overflow-x: auto !important;
+        }
+    }
+    @media (max-width: 767px) {
+        .user-profile-header-info {
+            flex-wrap: wrap !important;
+            gap: 10px !important;
+        }
+        .user-profile-header > .flex-nowrap.gap-small.flex {
+            grid-row: auto !important;
+            margin: 0 !important;
+            padding: 0 15px 15px 15px !important;
+            background: #fff !important;
+            box-shadow: 0 1px 4px 0 rgba(25,25,25,0.3) !important;
+            gap: 20px !important;
+        }
+        .profile-store .css-1i465w8-carousel,
+        .profile-collections .css-1i465w8-carousel {
+            max-height: 115px !important;
+        }
+        .profile-store [class*="carouselItem"],
+        .profile-collections [class*="carouselItem"] {
+            width: 33.33333% !important;
+        }
+        .profile-store .item-card,
+        .profile-store .item-card-container,
+        .profile-store .item-card-link,
+        .profile-store .item-card-link > div,
+        .profile-collections .item-card,
+        .profile-collections .item-card-container,
+        .profile-collections .item-card-link,
+        .profile-collections .item-card-link > div {
+            width: 85px !important;
+        }
+        .profile-store .item-card-thumb-container,
+        .profile-collections .item-card-thumb-container {
+            width: 85px !important;
+            height: 85px !important;
+        }
+        .profile-store .item-card-name,
+        .profile-collections .item-card-name {
+            width: 85px !important;
+        }
+    }
+    @media (max-width: 543px) {
+        .currently-wearing-avatar-with-background,
+        .profile-currently-wearing .css-1jynqc0-carouselContainer {
+            grid-column: 1 / -1 !important;
+        }
     }
     /* Chat patches */
     .light-theme .react-chat-root section[class*="react-chat-top-radius"] {
