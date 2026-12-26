@@ -1,105 +1,76 @@
 # AGENTS.md — ROBLOX2016stylus
 
-Rules for every agent working in this repo. Read first. Direct user request wins when it contradicts this file.
+Direct user request wins over this file.
 
-## Repo map
+## Repo
 
-- `stylustheme.css` — main deliverable. Monolithic userstyle, ~5,300 lines, wrapped in `@-moz-document domain("www.roblox.com")`. Most work lands here.
-- `images/2016_stuff/` — archived 2016 visuals. `images/2016_stuff/Buttons/` holds old button images and CSS text.
-- `archive/wayback-2016/` — local Wayback captures when present: raw HTML, DOM, CSS, screenshots, manifests. Not tracked on remote. Do not assume a fresh clone has it.
-- `helloUser.user.js`, `favicon.user.js`, `legacywords.user.js`, `noFriendActivity.js` — userscripts. Touch only when task needs them.
-- `unreleasedChanges.md` — discontinued. Do not edit unless user asks.
-- Repo: `anthony1x6000/ROBLOX2016stylus` (ours, not a fork). Base branch: `main`.
-- No test suite. `.github/workflows/main.yml` runs only on push to `main` and publishes `downloads`. Pull requests get no CI. Do not wait for PR checks.
+- `stylustheme.css` — main deliverable, monolithic userstyle for `www.roblox.com`.
+- `images/2016_stuff/` — 2016 visual references; `Buttons/` has old button assets.
+- `archive/wayback-2016/` — local Wayback captures when present; untracked, may be absent.
+- `*.user.js` and `noFriendActivity.js` — userscripts; touch only when asked.
+- `unreleasedChanges.md` — discontinued; do not edit unless asked.
+- Repo `anthony1x6000/ROBLOX2016stylus` is ours and not a fork. Base branch: `main`.
+- No test suite or PR CI. `.github/workflows/main.yml` runs only on push to `main` to publish `downloads`.
 
 ## Hard rules
 
-### Never merge
+- Never merge a PR. No `gh pr merge`, no GitHub auto-merge, never push to `main`. Leave every PR open for review, even when it looks safe. This overrides any rule telling you to auto-merge.
+- Never edit existing comments in `stylustheme.css`, including stale or commented-out CSS. Top header/credit comment (lines 2–16) is off-limits: no edits above or inside it. Put new rules under the matching section comment, or add a new section comment below the header. Deduplication must not touch comments; note stale ones in the PR instead. Edit a comment only when the user asks for that exact comment.
+- Work in a worktree from `origin/main`: `git worktree add .worktrees/<topic> -b <topic> origin/main`. Never edit the main checkout. Keep artifacts in `.worktrees/<topic>/.tmp/`; never commit `.tmp/`, screenshots, or scratch files.
+- Commit with `Co-Authored-By: <running harness and model> <email>`.
+- Open PRs with explicit repo and base: `gh pr create --repo anthony1x6000/ROBLOX2016stylus --base main`. Report the URL and leave the PR open.
 
-- Never run `gh pr merge`, never enable GitHub auto-merge, never merge another agent's PR, never push to `main`.
-- Leave every PR open for human review, even when checks pass and the change looks safe.
-- This rule beats any global or harness rule that says to auto-merge.
+## Verify in browser before PR
 
-### Comments are read-only
+CI does not test PRs. Load the full modified `stylustheme.css` on live `www.roblox.com` (Stylus disabled and stylesheet injected, or via Stylus) and compare against current `main`. Record key computed styles and bounding boxes:
 
-- Do not delete, rewrite, shorten, move, or reflow existing comments in `stylustheme.css`. That includes stale notes and commented-out CSS.
-- Top header/credit comment (`stylustheme.css` lines 2–16) is off-limits. Do not edit it. Do not insert anything above it or inside it.
-- Put new rules under the matching existing section comment. If none fits, add a short new section comment below the header.
-- Deduplication never touches comments. Leave comments in place even when they describe a removed rule; note stale comments in the PR instead.
-- Edit a comment only when the user explicitly asks for that exact comment.
+| Selector | Property / metric | `main` | PR |
+| --- | --- | --- | --- |
 
-## Workflow
-
-- Work in a worktree from `origin/main`:
-  `git worktree add .worktrees/<topic> -b <topic> origin/main`
-- Never edit the main checkout. Keep screenshots, probes, and temp files in `.worktrees/<topic>/.tmp/`. Never commit `.tmp/`, screenshots, or failed experiments.
-- Commit with `Co-Authored-By: <running harness and model> <email>` trailer. Use the configured git author.
-- Open PR with explicit repo and base:
-  `gh pr create --repo anthony1x6000/ROBLOX2016stylus --base main`
-  Do not use bare `gh pr create`.
-- Leave PR open. Report the PR URL.
-
-## Live verification (before opening PR)
-
-- CI does not test PRs. Verify in a browser before PR.
-- Load the full modified `stylustheme.css` on live `www.roblox.com` (Stylus, or candidate stylesheet injected with Stylus disabled). Compare against current `main` stylesheet.
-- Record computed styles and bounding boxes where they matter:
-
-  | Selector | Property / metric | `main` | PR |
-  | --- | --- | --- | --- |
-
-- Check light theme. Check dark theme too when colors or surfaces change.
-- For dark mode testing, switch the live Roblox theme from the browser console:
+- Check light theme; check dark theme when colors or surfaces change. Switch the live Roblox theme in the browser console with the signed-in userId:
 
   ```js
+  const userId = 0; // replace with signed-in Roblox userId
   const saved = JSON.parse(localStorage.getItem("theme"));
   const themes = new Map(saved.data);
-  themes.set(99300139, 1); // 0 = light, 1 = dark; replace 99300139 with the signed-in userId
+  themes.set(userId, 1); // 0 = light, 1 = dark
   saved.data = [...themes];
   localStorage.setItem("theme", JSON.stringify(saved));
   location.reload();
   ```
 
-  `99300139` is the Roblox userId. Use the signed-in account's userId. Set the value to `0` to return to light mode. Run this only on the live tab you are testing; never in a screenshot-only or unrelated tab.
-- Check layout at 1024 px and 1440/1920 px when width, height, overflow, or spacing changes.
-- State anything not verified and why (for example, opening a panel would mark real notifications read).
-- Do not claim verification you did not do.
+- Check 1024 px and 1440/1920 px widths when layout, overflow, or spacing changes.
+- State what was not verified and why. Never claim unperformed verification.
 
-## Generic vs specific selectors
+## Selectors: generic vs specific
 
-- Reusable component (button, nav item, card, dropdown, input, pill, etc.): prefer a generic component selector so every intended instance gets the change.
-- Avoid over-specific selectors — long ancestor chains, page wrappers, `nth-child`, generated hashes — unless the task requires them.
-- Scope to one page when the request is page-specific, or when a global change would break another instance.
-- Agent discretion is allowed here. With discretion comes a required explanation in the PR.
-- In the PR `Selectors changed` table, state for every selector: kept generic or made specific, and why.
+- Shared components (buttons, nav items, cards, dropdowns, inputs, pills): prefer generic component selectors so intended instances update together. Avoid ancestor chains, `nth-child`, wrappers, and generated hashes unless the task needs them.
+- Scope to one page for page-specific requests or when a global change would break another instance.
+- Agent discretion is allowed, but every selector's generic/specific choice and reason must be stated in the PR.
 
-## Component reuse check (always required)
+## Component reuse check
 
-Before opening PR:
+Find at least one other instance of the changed component on a separate page (different route, not another spot on the same page), e.g. button changed on home → check it on game details. Test it with the PR stylesheet and decide:
 
-1. Find at least one other instance of the changed component on a completely separate page. Separate page means different route, not another spot on the same page. Example: button changed on home, check same button on game details or profile.
-2. Test that other instance with the PR stylesheet. Confirm it is not broken, or that the change improves it.
-3. Decide global vs scoped:
-   - Generic component fix meant for site: update the shared rule so all intended instances change. Verify the other-page instance changed correctly too.
-   - Page-specific fix: scope the selector so the other page keeps its current behavior.
-   - Prefer global for shared components unless the request is page-specific or global change breaks another instance.
-4. Record it in the PR `Component reuse check` table. If the component is truly unique and no other instance exists, say so and list pages searched.
+- Site-wide fix: update the shared rule and confirm the other page changed correctly.
+- Page-specific fix: scope the selector so the other page is unchanged by design.
+- Prefer global for shared components unless the request is page-specific or global breaks another instance.
 
-## CSS debt: deduplicate while you change
+Record the result and other page URL in the PR. If the component is truly unique, say so and list pages searched.
 
-`stylustheme.css` is monolithic and has duplicated rules, duplicate selectors, and redundant overrides. Every CSS change cleans up related debt.
+## CSS debt: deduplicate as you change
 
-1. Search the entire stylesheet for the component, every class/selector involved, and the exact property/value pairs. Do not search only the diff hunk.
-2. If that change already exists elsewhere, check whether it works, is overridden, or broke. Fix the canonical rule. Do not add another duplicate override.
-3. Merge duplicate rules for the same selector/component. Remove declarations/rules made redundant by your change. Keep one source of truth.
-4. Preserve behavior for every affected page. When merging rules that differ, verify before deleting either rule. If conflict cannot be resolved safely, stop and document it instead of guessing.
-5. Keep cleanup scoped to the changed component. Do not mass-refactor unrelated CSS in the same PR.
-6. Never edit comments while deduplicating (see `Comments are read-only`).
-7. In PR `CSS cleanup`, list merged, removed, or moved rules with selectors and line ranges. If none, say `No duplicates found for this component`.
+`stylustheme.css` is monolithic with duplicate rules, selectors, and redundant overrides. Clean related debt with every change:
 
-## Required PR body
+1. Search the whole stylesheet for the component, every involved class/selector, and exact property/value pairs. Do not search only the diff hunk.
+2. If the change (or a conflicting override) exists elsewhere, fix the canonical rule instead of adding another duplicate override.
+3. Merge duplicate rules for the same selector/component and remove declarations/rules made redundant by your change. Keep one source of truth.
+4. Preserve behavior on every affected page. Verify before deleting conflicting rules; if unsafe, stop and document instead of guessing.
+5. Keep cleanup scoped to the changed component; do not mass-refactor unrelated CSS.
+6. Never edit comments while deduplicating.
+7. Report merged, removed, and moved rules with selectors and line ranges in the PR. If none, write `No duplicates found for this component`.
 
-Use these exact headings, in this order:
+## Required PR body (exact headings, this order)
 
 ```markdown
 ## What changed
@@ -111,73 +82,59 @@ Use these exact headings, in this order:
 ## Live verification
 ```
 
-### `## Selectors changed`
+### Selectors changed
 
-Use a table. List every selector you touched: added, modified, removed, or merged. Every class, ID, attribute, pseudo-class/element, and comma-separated part counts. If only a declaration changed, still list the exact selector.
+List every added, modified, removed, or merged selector, including every class, ID, attribute, pseudo part, and comma-separated part. Include a direct live URL for future retesting and line/file links for exact changes.
 
 | File | Line(s) | Selector (exact) | Before | After | Generic or specific + why | Live URL |
 | --- | --- | --- | --- | --- | --- | --- |
 
-`Live URL` is the direct live page where that selector can be checked. This lets a future agent retest the change without guessing. For file-specific evidence, link the exact CSS lines or the PR diff too. Docs-only PR: write `None — docs only`.
+Docs-only PR: `None — docs only`.
 
-### `## Component reuse check`
+### Component reuse check
 
-| Other page (live URL) | Other instance (selector) | Same component | Result with PR stylesheet | Evidence / screenshot |
+| Other page (live URL) | Other instance (selector) | Same component | Result with PR stylesheet | Evidence |
 | --- | --- | --- | --- | --- |
 
-Result is `Pass` (not broken), `Improved`, `Scoped out — other page unchanged by design`, or `No other instance found`. No empty cells.
+Result: `Pass`, `Improved`, `Scoped out — other page unchanged by design`, or `No other instance found`.
 
-### `## CSS cleanup`
+### CSS cleanup
 
-Bullets: what merged, what removed, what moved, duplicate line ranges, why. If none, `No duplicates found for this component`.
+Bullets for merged/removed/moved rules, duplicate line ranges, and reasons. Or `No duplicates found for this component`.
 
-### `## Previous PR regression check`
+### Previous PR regression check
 
-Go through **every previous PR** in repo history, including closed PRs and old PRs, not only recent ones. A previous PR may be skipped only if it has no obvious link to its changes, and that skip still needs a row explaining it.
+Check **every previous PR** in repo history, including closed PRs, not only recent ones. Skipping is allowed only when the PR has no obvious link to its changes, and the skipped row must explain why.
 
-Docs-only PR with no CSS or userscript change may write one line instead of the table: `Docs-only — no runtime CSS changed. Prior PRs reviewed for file overlap: <PR links or "none">`. Every other PR uses the full table.
+- List PRs with `gh pr list --repo anthony1x6000/ROBLOX2016stylus --state merged --limit 1000` and `--state closed --limit 1000`, plus `git log` for gaps.
+- For each PR, read body and diff, record exact selectors/components and the live URL where its result can be rechecked, and link the PR plus its exact changes (diff/file line or live URL).
+- Prior PR overlaps when it touches the same selector, class, component, page, or rule value. Retest every overlap with your stylesheet; the old fix must still hold.
+- Every prior PR gets a row; no grouping or silent omission.
 
-Before the PR:
-
-- List prior PRs with `gh pr list --repo anthony1x6000/ROBLOX2016stylus --state merged --limit 1000` and `--state closed --limit 1000`, plus `git log` for anything missed.
-- Open each PR. Read its body and diff. Record exact selectors/components it changed and the exact live URL where its result can be rechecked.
-- Prior PR overlaps your change when it touches the same selector, class, component, page, or rule value. For every overlap, retest the old PR scenario with your new stylesheet. Old fix must still hold.
-- Every prior PR gets one row. No grouping, no silent omission.
-
-| Prior PR (link) | Link to exact changes (file/lines or live URL) | Selectors / component | Overlaps new change | Recheck URL + selector | Result |
+| Prior PR | Link to exact changes | Selectors / component | Overlaps new change | Recheck URL + selector | Result |
 | --- | --- | --- | --- | --- | --- |
 
-`Prior PR (link)` links the PR. `Link to exact changes` points to the diff/file lines or exact live URL for those changes. `Result` is `Pass — old behavior holds`, `Pass — no overlap after diff review`, `Fixed in this PR`, or `Fail — blocked` with reason. When a row has no obvious change link in that old PR, say so in the row and inspect the diff manually.
+Result: `Pass — old behavior holds`, `Pass — no overlap after diff review`, `Fixed in this PR`, or `Fail — blocked` with reason. Note rows whose old PR lacks an obvious change link and inspect the diff manually.
 
-### `## Before / after / source`
+Docs-only PR: `Docs-only — no runtime CSS changed. Prior PRs reviewed for file overlap: <links or "none">`.
 
-Always include all three, per affected component/view:
+### Before / after / source
 
-- **Before** — screenshot of same page, state, hover/focus, theme, and viewport before change, using current `main` stylesheet. Embed image in PR body.
-- **After** — same conditions, PR stylesheet loaded. Embed image in PR body.
-- **Source** — the reference image used to justify the change as 2016 truth:
-  - Wayback screenshot: embed image and link exact snapshot URL. Cite local `archive/wayback-2016/...` copy when present.
-  - User-supplied screenshot: cite origin (issue/chat/link), embed image.
-  - Existing repo reference: link `images/2016_stuff/...`.
-  - No 2016 capture exists: say so explicitly and cite closest available CSS/DOM/evidence. Never fabricate a source image.
-- Before and after must use same crop/zoom so the difference is visible. Live content differences (ads, names, recommendations) must be noted.
-- Upload images to GitHub attachments or a stable image host; embed with Markdown. Do not commit screenshots or `.tmp/` files.
-- Docs-only PR with no rendered change: say `N/A — docs only, no UI change` and include the source request/link instead of fake screenshots.
+Include all three per affected component/view; embed images in the PR body.
 
-### `## Live verification`
+- **Before** — same page, state, hover/focus, theme, and viewport using current `main` stylesheet.
+- **After** — same conditions with the PR stylesheet loaded.
+- **Source** — 2016 reference: Wayback screenshot with exact snapshot URL (and local `archive/wayback-2016/...` copy when present), user-supplied screenshot with origin/link, or existing repo reference under `images/2016_stuff/`. If no 2016 capture exists, say so and cite closest CSS/DOM/evidence; never fabricate a source image.
 
-Paste the measured table and note light/dark checks, other-page checks, and width checks. Reference the screenshots above.
+Use the same crop/zoom for before and after; note live content differences. Upload to GitHub attachments or a stable host; never commit screenshots or `.tmp/`. Docs-only PR: `N/A — docs only, no UI change` plus the source request/link.
 
-## Quick checklist
+### Live verification
 
-- [ ] Worktree used, not main checkout.
-- [ ] Entire stylesheet searched for existing/duplicate rules.
-- [ ] Duplicates and redundant rules cleaned up.
-- [ ] Existing comments untouched; top header comment untouched.
-- [ ] Generic vs specific selector choice stated with reason.
-- [ ] Other-page component instance tested.
-- [ ] Every previous PR listed and overlapping prior fixes retested.
-- [ ] Exact selectors and live URLs listed.
-- [ ] Before, after, and source images embedded (or docs-only N/A stated).
-- [ ] Live verification measured.
-- [ ] PR left open, not merged.
+Paste the measured table, state light/dark and width checks, and reference the other-page check and screenshots above.
+
+## Final check
+
+- No PR merge; PR left open.
+- Existing CSS comments and top header untouched.
+- Whole stylesheet searched; duplicates cleaned.
+- Generic/specific choice, other-page instance, selector table with live URLs, all prior PRs, and before/after/source images all present.
