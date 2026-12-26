@@ -6956,4 +6956,211 @@ body:has(#avatar-react-container) .avatar-back {
         display: none !important;
         content: none !important;
     }
+
+    /* ===== Dark theme for the 2016 restyles above =====
+       2016 had no dark theme, so these keep the 2016 shapes and reuse the dark
+       surfaces used elsewhere in this file (#2d2d2d panel, #3d3d3d hover). */
+    /* Buy ROBUX page */
+    .dark-theme #robux-redesign-page,
+    .dark-theme #robux-redesign-page .buy-robux-content,
+    .dark-theme #robux-redesign-page .buy-robux-content > div:first-child h1::before,
+    .dark-theme #robux-redesign-page .buy-robux-content > div:first-child h1::after,
+    .dark-theme #robux-redesign-page .buy-robux-section-header,
+    .dark-theme #robux-redesign-page .buy-robux-section-header::before {
+        color: #e3e3e3 !important;
+    }
+    .dark-theme #robux-redesign-page [data-product-id] {
+        color: #e3e3e3 !important;
+        background: #2d2d2d !important;
+        box-shadow: none !important;
+    }
+    .dark-theme #robux-redesign-page .buy-robux-page {
+        box-shadow: none !important;
+    }
+    .dark-theme #robux-redesign-page [data-product-id] [data-testid="robux-amount-column"] > div:nth-child(2) > span:last-child {
+        color: #a0a0a0 !important;
+    }
+    /* Friend hover card */
+    .dark-theme [role="dialog"] .friend-tile-dropdown,
+    .dark-theme [role="dialog"] .friend-tile-dropdown > * {
+        background-color: #2d2d2d !important;
+    }
+    .dark-theme [role="dialog"] .friend-tile-dropdown > * {
+        border-color: #4a4a4a !important;
+    }
+    /* Charts filter popup */
+    .dark-theme .filters-container .filter-items-container .filters-modal-container,
+    .dark-theme .filters-container .filter-items-container .filters-modal-container .filter-options-container,
+    .dark-theme .filters-container .filter-items-container .filters-modal-container .filter-option,
+    .dark-theme .filters-container .filter-items-container .filters-modal-container .action-buttons-container {
+        color: #e3e3e3 !important;
+        background-color: #2d2d2d !important;
+    }
+    .dark-theme .filters-container .filter-items-container .filters-modal-container .header-container {
+        border-bottom-color: #4a4a4a !important;
+    }
+    .dark-theme .filters-container .filter-items-container .filters-modal-container .header-container h3,
+    .dark-theme .filters-container .filter-items-container .filters-modal-container .filter-option.selected-option {
+        color: #e3e3e3 !important;
+    }
+    .dark-theme .filters-container .filter-items-container .filters-modal-container .filter-option:hover,
+    .dark-theme .filters-container .filter-items-container .filters-modal-container .filter-option:focus-visible {
+        background-color: #3d3d3d !important;
+    }
+    .dark-theme .filters-container .filter-items-container .filters-modal-container .filter-option-divider {
+        background-color: #4a4a4a !important;
+    }
+    .dark-theme .filters-container .filter-items-container .filters-modal-container .icon-radio-check-circle,
+    .dark-theme .filters-container .filter-items-container .filters-modal-container .icon-radio-check-circle-filled {
+        background-color: #232323 !important;
+    }
+    .dark-theme .filters-container .filter-items-container .filters-modal-container .foundation-web-badge {
+        color: #b8b8b8 !important;
+        background-color: #3d3d3d !important;
+        border-color: #4a4a4a !important;
+    }
+    /* Notifications */
+    .dark-theme .notification-stream-base,
+    .dark-theme .notification-stream-base .notification-stream-header,
+    .dark-theme .notification-stream-base .notification-stream-scroll,
+    .dark-theme .notification-stream-base .notification-stream-scroll ul.foundation-web-list,
+    .dark-theme .notification-stream-base .foundation-web-notification,
+    .dark-theme .notification-stream-base .foundation-web-notification.notification-card-tight {
+        color: #e3e3e3 !important;
+        background-color: #2d2d2d !important;
+        border-color: #4a4a4a !important;
+    }
+    .dark-theme .notification-stream-base .foundation-web-notification:hover {
+        background-color: #3d3d3d !important;
+    }
+    .dark-theme .notification-stream-base .foundation-web-notification p.text-body-medium {
+        color: #e3e3e3 !important;
+    }
+    .dark-theme .notification-stream-base .foundation-web-notification > .flex.items-center.shrink-0 > span,
+    .dark-theme .notification-stream-base .foundation-web-notification .thumbnail-2d-container.notification-icon {
+        background-color: #232323 !important;
+        border-color: #4a4a4a !important;
+    }
+    .dark-theme .notification-stream-base .sendr-notification-kebab .foundation-web-icon-button {
+        color: #b8b8b8 !important;
+    }
+    .dark-theme .notification-stream-base .sendr-notification-kebab .foundation-web-icon-button:hover {
+        background-color: #4a4a4a !important;
+    }
+    .dark-theme .notification-stream-base .foundation-web-notification button.sendr-notification-button:not(:first-of-type),
+    .dark-theme .notification-stream-base .foundation-web-notification button.sendr-notification-button:not(:first-of-type):hover,
+    .dark-theme .notification-stream-base .foundation-web-notification button.sendr-notification-button:not(:first-of-type):active,
+    .dark-theme .notification-stream-base .notification-bundle > .bundle-button,
+    .dark-theme .notification-stream-base .notification-bundle > .bundle-button:hover {
+        color: #e3e3e3 !important;
+        background-color: #3d3d3d !important;
+        border-color: #4a4a4a !important;
+    }
+    /* Avatar Customizer */
+    .dark-theme:has(#avatar-react-container),
+    .dark-theme:has(#avatar-react-container) .content,
+    .dark-theme #avatar-react-container .right-panel {
+        background-color: #19191b !important;
+    }
+    .dark-theme #avatar-react-container .avatar-editor-header h1::before {
+        color: #e3e3e3 !important;
+    }
+    .dark-theme #avatar-react-container .avatar-editor-header > div:last-child > span::before {
+        color: #b8b8b8 !important;
+    }
+    .dark-theme #avatar-react-container #horizontal-tabs::before {
+        background: #4a4a4a !important;
+    }
+    .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(1) > .rbx-tab-heading,
+    .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(2) > .rbx-tab-heading {
+        background: #232323 !important;
+        border-color: #4a4a4a !important;
+    }
+    .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(1) > .rbx-tab-heading:hover,
+    .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(2) > .rbx-tab-heading:hover,
+    .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(1).active > .rbx-tab-heading,
+    .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(2).active > .rbx-tab-heading,
+    .dark-theme #avatar-react-container #horizontal-tabs:has(> .rbx-tab:nth-child(n+3).active) > .rbx-tab:nth-child(1) > .rbx-tab-heading {
+        background: #3d3d3d !important;
+        border-color: #4a4a4a !important;
+    }
+    .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(1) > .rbx-tab-heading .text-lead::before,
+    .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(2) > .rbx-tab-heading .text-lead::before {
+        color: #e3e3e3 !important;
+    }
+    .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(n+3) > .rbx-tab-heading,
+    .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(n+3) > .rbx-tab-heading:hover,
+    .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(n+3).active > .rbx-tab-heading,
+    .dark-theme #avatar-react-container .tab-horizontal-submenu li:not(.text-label),
+    .dark-theme #avatar-react-container .items-list.avatar-item-list .item-card .item-card-name-link,
+    .dark-theme #avatar-react-container .items-list.avatar-item-list .item-card .item-card-name {
+        color: #5eb8ff !important;
+    }
+    .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(n+3) > .rbx-tab-heading:hover,
+    .dark-theme #avatar-react-container .tab-horizontal-submenu li:not(.text-label):hover {
+        background: #2d2d2d !important;
+    }
+    .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(n+3).active > .rbx-tab-heading,
+    .dark-theme #avatar-react-container .tab-horizontal-submenu li.active:not(.text-label) {
+        background: #3d3d3d !important;
+    }
+    .dark-theme #avatar-react-container .tab-horizontal-submenu.section-content.seven-column {
+        color: #e3e3e3 !important;
+        background-color: #232323 !important;
+        border-color: #4a4a4a !important;
+    }
+    .dark-theme #avatar-react-container .tab-horizontal-submenu .submenu-row > .text-label {
+        color: #e3e3e3 !important;
+    }
+    .dark-theme #avatar-react-container .items-list.avatar-item-list .item-card .item-card-name-link {
+        background: transparent !important;
+    }
+    .dark-theme #avatar-react-container .scale-container .text-label {
+        color: #b8b8b8 !important;
+    }
+    .dark-theme:has(#avatar-react-container) .avatar-back .toggle-three-dee,
+    .dark-theme:has(#avatar-react-container) .avatar-back .toggle-three-dee:hover {
+        background: #2d2d2d !important;
+        border-color: #4a4a4a !important;
+    }
+    .dark-theme:has(#avatar-react-container) .avatar-back .toggle-three-dee span {
+        color: #e3e3e3 !important;
+    }
+    .dark-theme #avatar-react-container .redraw-avatar span,
+    .dark-theme #avatar-react-container .redraw-avatar button {
+        color: #b8b8b8 !important;
+    }
+    /* Left nav */
+    .dark-theme .left-nav {
+        color: #e3e3e3 !important;
+        background-color: #2d2d2d !important;
+        box-shadow: inset -1px 0 0 #4a4a4a, 0 1px 4px 0 rgba(0, 0, 0, 0.4) !important;
+    }
+    .dark-theme .left-nav li > a,
+    .dark-theme .left-nav li > button {
+        color: #e3e3e3 !important;
+    }
+    .dark-theme .left-nav li:first-child .content-emphasis {
+        color: #e3e3e3 !important;
+    }
+    .dark-theme .left-nav li:first-child .content-default {
+        color: #b8b8b8 !important;
+    }
+    .dark-theme .left-nav li:has(.icon-regular-house) > a:hover,
+    .dark-theme .left-nav li:has(.icon-regular-backpack) > a:hover {
+        color: #2ecc71 !important;
+    }
+    .dark-theme .left-nav li:has(.icon-regular-person) > a:hover,
+    .dark-theme .left-nav li:has(.icon-regular-person-standing) > a:hover {
+        color: #ff8c42 !important;
+    }
+    .dark-theme .left-nav li:has(.icon-regular-speech-bubble-align-center) > :is(a, button):hover,
+    .dark-theme .left-nav li:has(.icon-regular-two-people) > :is(a, button):hover,
+    .dark-theme .left-nav li:has(.icon-regular-hand-two-arrows-horizontal) > :is(a, button):hover,
+    .dark-theme .left-nav li:has(.icon-regular-three-people) > :is(a, button):hover,
+    .dark-theme .left-nav li:has(.icon-regular-fountain-pen-nib) > :is(a, button):hover,
+    .dark-theme .left-nav li:has(.icon-regular-building-store) > :is(a, button):hover,
+    .dark-theme .left-nav li:has(.icon-regular-gift-card) > :is(a, button):hover {
+        color: #5eb8ff !important;
+    }
 }
