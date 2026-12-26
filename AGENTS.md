@@ -39,7 +39,8 @@ CI does not test PRs. Load the full modified `stylustheme.css` on live `www.robl
   location.reload();
   ```
 
-- Check 1024 px and 1440/1920 px widths when layout, overflow, or spacing changes.
+- Check responsive widths on every change: full working-monitor width (100%), half that width (50%), then quarter of the original 100% width (25%, not 25% of the 50% width). Example for a 1920 px monitor: 1920 → 960 → 480 px viewport.
+- Check responsive heights on every change: full working-monitor height (100%), then half that height (50%). Example for a 1080 px monitor: 1080 → 540 px viewport.
 - State what was not verified and why. Never claim unperformed verification.
 
 ## Selectors: generic vs specific
@@ -130,11 +131,12 @@ Use the same crop/zoom for before and after; note live content differences. Uplo
 
 ### Live verification
 
-Paste the measured table, state light/dark and width checks, and reference the other-page check and screenshots above.
+Paste the measured table, state light/dark and responsive width/height checks, and reference the other-page check and screenshots above.
 
 ## Final check
 
 - No PR merge; PR left open.
 - Existing CSS comments and top header untouched.
 - Whole stylesheet searched; duplicates cleaned.
+- Responsive checks done: width 100%/50%/25% and height 100%/50% of the working monitor.
 - Generic/specific choice, other-page instance, selector table with live URLs, all prior PRs, and before/after/source images all present.
