@@ -2641,6 +2641,26 @@
     .search-pill-carousel-container [data-testid="game-carousel-scroll-bar"] {
         height: 32px !important;
     }
+    /* The 2026 tag pills are radius-circle (9999px); 2016 tags share the
+       game cards' 3px radius. */
+    .search-pill-carousel-container button {
+        border-radius: 3px !important;
+    }
+    /* Center the old sprite chevron in the tag carousel bar instead of
+       relying on the sprite's -1px/top-margin nudge. */
+    .search-pill-carousel-container .scroller .arrow,
+    .search-pill-carousel-container [data-testid="game-carousel-scroll-bar"] .arrow {
+        inset: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    .search-pill-carousel-container .scroller .arrow .icon-games-carousel-right,
+    .search-pill-carousel-container [data-testid="game-carousel-scroll-bar"] .arrow .icon-games-carousel-right {
+        position: static !important;
+        top: auto !important;
+        margin: 0 !important;
+    }
     /* ======= End of SCROLLER / CAROUSEL BUTTONS ======= */
     .col-xs-12.home-header .avatar.avatar-headshot-lg .avatar-card-image, .col-xs-12.home-header .avatar.avatar-headshot-lg .avatar-card-image:hover {
     box-shadow: none !important;
