@@ -7277,7 +7277,7 @@ body:has(#avatar-react-container) .avatar-back {
        dialog shell rendered as the 2016 Bootstrap modal from the archived
        page CSS - .modal-dialog 400px wide, .modal-content square with a
        1px rgba(0,0,0,.2) border and 0 5px 15px shadow, .modal-header
-       12px 15px + #B8B8B8 rule + 18px/400 h5, .modal-body 14px/1.5 text,
+       12px 15px + #B8B8B8 rule + 18px/400 h5 (games/develop), .modal-body 14px/1.5 text,
        .modal-footer centered buttons. 2016 had no dark theme; dark keeps
        this geometry on the theme's #2d2d2d/#4a4a4a surfaces. */
     .light-theme .foundation-web-dialog-overlay:has(.left-nav-shop-dialog) {
@@ -7363,16 +7363,17 @@ body:has(#avatar-react-container) .avatar-back {
        .bg-action-emphasis = .btn-primary-md (#02b757, hover #3FC679),
        .bg-action-standard = .btn-control-md (white, #B8B8B8 border, #191919),
        .bg-action-alert = .btn-alert-md (#D86868, hover #E27676). The 2016
-       set is 16px/400 with a 1px border, 3px radius and a hover shadow.
-       Kept on the component classes (not the dialog) because dialogs, the
-       profile header and other pages all reuse these buttons. */
+       set is 16px/400, 1px border, 3px radius, hover shadow; only the
+       dialog keeps the 16px/32px size. Kept on the component classes
+       because dialogs, the profile header and other pages reuse them. */
     .foundation-web-button {
         border: 1px solid transparent !important;
         border-radius: 3px !important;
         font-weight: 400 !important;
         text-decoration: none !important;
+        text-align: center !important;
     }
-    .foundation-web-button [data-testid="foundation-web-state-layer"] {
+    .foundation-web-button:is(.bg-action-emphasis, .bg-action-standard, .bg-action-alert) [data-testid="foundation-web-state-layer"] {
         background-color: transparent !important;
     }
     .foundation-web-button.bg-action-emphasis {
@@ -7405,6 +7406,7 @@ body:has(#avatar-react-container) .avatar-back {
         box-shadow: none !important;
         color: #ffffff !important;
         cursor: default !important;
+        opacity: 1 !important;
     }
     .foundation-web-button.bg-action-standard {
         border-color: #b8b8b8 !important;
@@ -7435,6 +7437,7 @@ body:has(#avatar-react-container) .avatar-back {
         box-shadow: none !important;
         color: #b8b8b8 !important;
         cursor: default !important;
+        opacity: 1 !important;
     }
     .foundation-web-button.bg-action-standard:disabled span,
     .foundation-web-button.bg-action-standard.disabled span,
@@ -7471,6 +7474,7 @@ body:has(#avatar-react-container) .avatar-back {
         box-shadow: none !important;
         color: #ffffff !important;
         cursor: default !important;
+        opacity: 1 !important;
     }
 
     /* Dark theme: keep the 2016 green/red buttons, move the white control
@@ -7518,10 +7522,24 @@ body:has(#avatar-react-container) .avatar-back {
         background-color: #2d2d2d !important;
         box-shadow: none !important;
         color: #757575 !important;
+        opacity: 1 !important;
     }
     .dark-theme .foundation-web-button.bg-action-standard:disabled span,
     .dark-theme .foundation-web-button.bg-action-standard.disabled span,
     .dark-theme .foundation-web-button.bg-action-standard[aria-disabled="true"] span {
         color: #757575 !important;
+    }
+
+    /* 2016 @media(max-width:767px): .modal-dialog { min-width: 296px;
+       width: 100%; } and h5 { font-size: 16px; }. The overlay's 12px
+       padding plays the role of the 2016 .modal { padding: 12px; }. */
+    @media (max-width: 767px) {
+        .foundation-web-dialog-content.left-nav-shop-dialog {
+            width: 100% !important;
+            min-width: 296px !important;
+        }
+        .foundation-web-dialog-content.left-nav-shop-dialog h2 {
+            font-size: 16px !important;
+        }
     }
 }
