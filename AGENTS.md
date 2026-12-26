@@ -15,14 +15,14 @@ Direct user request wins over this file.
 ## Hard rules
 
 - Never merge a PR. No `gh pr merge`, no GitHub auto-merge, never push to `main`. Leave every PR open for review, even when it looks safe. This overrides any rule telling you to auto-merge.
-- Never edit existing comments in `stylustheme.css`, including stale or commented-out CSS. Top header/credit comment (lines 2–16) is off-limits: no edits above or inside it. Put new rules under the matching section comment, or add a new section comment below the header. Deduplication must not touch comments; note stale ones in the PR instead. Edit a comment only when the user asks for that exact comment.
-- Work in a worktree from `origin/main`: `git worktree add .worktrees/<topic> -b <topic> origin/main`. Never edit the main checkout. Keep artifacts in `.worktrees/<topic>/.tmp/`; never commit `.tmp/`, screenshots, or scratch files.
-- Commit with `Co-Authored-By: <running harness and model> <email>`.
-- Open PRs with explicit repo and base: `gh pr create --repo anthony1x6000/ROBLOX2016stylus --base main`. Report the URL and leave the PR open.
+- Never edit existing comments in `stylustheme.css`, including stale or commented-out CSS. The top header/credit comment (lines 2–16) and the `@-moz-document` wrapper at line 1 are off-limits: no edits above or inside them. Put new rules under the matching section comment, or add a new section comment below the header. Deduplication must not touch comments; note stale ones in the PR instead. Edit a comment only when the user asks for that exact comment.
+- Work in a fresh worktree from current `origin/main`: run `git fetch origin` first, then `git worktree add .worktrees/<topic> -b <topic> origin/main`. Never edit the main checkout. Keep artifacts in `.worktrees/<topic>/.tmp/`; never commit `.tmp/`, screenshots, or scratch files.
+- Commit with a `Co-Authored-By: <running harness and model> <email>` trailer (for example `Co-Authored-By: DSH Deepseek v4.1 <deepseek-harness@anthonyis.online>`).
+- Push the branch, then open PRs with explicit repo and base: `gh pr create --repo anthony1x6000/ROBLOX2016stylus --base main --body-file <file>`. Report the URL and leave the PR open.
 
 ## Verify in browser before PR
 
-CI does not test PRs. Load the full modified `stylustheme.css` on live `www.roblox.com` (Stylus disabled and stylesheet injected, or via Stylus) and compare against current `main`. Record key computed styles and bounding boxes:
+CI does not test PRs. Load the full modified `stylustheme.css` on live `www.roblox.com` (Stylus disabled and stylesheet injected, or via Stylus) and compare against current `main`. A signed-in browser session is needed for signed-in pages and the theme snippet. If you have no live browser/session available, stop and ask the user; do not open a PR claiming verification you did not run. Record key computed styles and bounding boxes:
 
 | Selector | Property / metric | `main` | PR |
 | --- | --- | --- | --- |
@@ -39,8 +39,8 @@ CI does not test PRs. Load the full modified `stylustheme.css` on live `www.robl
   location.reload();
   ```
 
-- Check responsive widths on every change: full working-monitor width (100%), half that width (50%), then quarter of the original 100% width (25%, not 25% of the 50% width). Example for a 1920 px monitor: 1920 → 960 → 480 px viewport.
-- Check responsive heights on every change: full working-monitor height (100%), then half that height (50%). Example for a 1080 px monitor: 1080 → 540 px viewport.
+- Check responsive widths on every change: full working-monitor width (100%), half that width (50%), then quarter of the original 100% width (25%, not 25% of the 50% width). Set the viewport to these sizes in device emulation/CDP. Example for a 1920 px monitor: 1920 → 960 → 480 px viewport. The 480 px check is a breakage check, not a supported layout; README's supported minimum remains 1024 px.
+- Check responsive heights on every change: full working-monitor height (100%), then half that height (50%). Set the viewport to these sizes. Example for a 1080 px monitor: 1080 → 540 px viewport.
 - State what was not verified and why. Never claim unperformed verification.
 
 ## Selectors: generic vs specific
@@ -51,7 +51,7 @@ CI does not test PRs. Load the full modified `stylustheme.css` on live `www.robl
 
 ## Component reuse check
 
-Find at least one other instance of the changed component on a separate page (different route, not another spot on the same page), e.g. button changed on home → check it on game details. Test it with the PR stylesheet and decide:
+Try to find at least one other instance of the changed component on a separate page (different route, not another spot on the same page), e.g. button changed on home → check it on game details. Test it with the PR stylesheet and decide:
 
 - Site-wide fix: update the shared rule and confirm the other page changed correctly.
 - Page-specific fix: scope the selector so the other page is unchanged by design.
@@ -66,7 +66,7 @@ Record the result and other page URL in the PR. If the component is truly unique
 1. Search the whole stylesheet for the component, every involved class/selector, and exact property/value pairs. Do not search only the diff hunk.
 2. If the change (or a conflicting override) exists elsewhere, fix the canonical rule instead of adding another duplicate override.
 3. Merge duplicate rules for the same selector/component and remove declarations/rules made redundant by your change. Keep one source of truth.
-4. Preserve behavior on every affected page. Verify before deleting conflicting rules; if unsafe, stop and document instead of guessing.
+4. Preserve behavior on every affected page. Verify before deleting conflicting rules; if unsafe, stop and document it in the PR `CSS cleanup` section instead of guessing.
 5. Keep cleanup scoped to the changed component; do not mass-refactor unrelated CSS.
 6. Never edit comments while deduplicating.
 7. Report merged, removed, and moved rules with selectors and line ranges in the PR. If none, write `No duplicates found for this component`.
@@ -105,9 +105,9 @@ Bullets for merged/removed/moved rules, duplicate line ranges, and reasons. Or `
 
 ### Previous PR regression check
 
-Check **every previous PR** in repo history, including closed PRs, not only recent ones. Skipping is allowed only when the PR has no obvious link to its changes, and the skipped row must explain why.
+Check **every previous PR** in repo history, including closed PRs, not only recent ones. Skipping a re-test is allowed only when the prior PR's diff/body has no obvious link to the changed selectors/components, and that row must explain why.
 
-- List PRs with `gh pr list --repo anthony1x6000/ROBLOX2016stylus --state merged --limit 1000` and `--state closed --limit 1000`, plus `git log` for gaps.
+- List PRs with `gh pr list --repo anthony1x6000/ROBLOX2016stylus --state all --limit 1000`, plus `git log` for gaps.
 - For each PR, read body and diff, record exact selectors/components and the live URL where its result can be rechecked, and link the PR plus its exact changes (diff/file line or live URL).
 - Prior PR overlaps when it touches the same selector, class, component, page, or rule value. Retest every overlap with your stylesheet; the old fix must still hold.
 - Every prior PR gets a row; no grouping or silent omission.
@@ -127,7 +127,7 @@ Include all three per affected component/view; embed images in the PR body.
 - **After** — same conditions with the PR stylesheet loaded.
 - **Source** — 2016 reference: Wayback screenshot with exact snapshot URL (and local `archive/wayback-2016/...` copy when present), user-supplied screenshot with origin/link, or existing repo reference under `images/2016_stuff/`. If no 2016 capture exists, say so and cite closest CSS/DOM/evidence; never fabricate a source image.
 
-Use the same crop/zoom for before and after; note live content differences. Upload to GitHub attachments or a stable host; never commit screenshots or `.tmp/`. Docs-only PR: `N/A — docs only, no UI change` plus the source request/link.
+Use the same crop/zoom for before and after; note live content differences. Upload to GitHub attachments or a stable image host (existing PRs use catbox.moe links) and embed the Markdown images in the PR body; never commit screenshots or `.tmp/`. Docs-only PR: `N/A — docs only, no UI change` plus the source request/link.
 
 ### Live verification
 
