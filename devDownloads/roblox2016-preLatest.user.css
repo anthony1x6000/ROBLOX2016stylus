@@ -3,7 +3,7 @@
 @namespace      Userstyle
 @author         anthony1x6000
 @description    Userstyle that changes the look of ROBLOX to be more faithful to what it would look like in 2016.
-@version        12.26.2026.1798266290
+@version        12.26.2026.1798294960
 @license        MIT License
 @var select profileVis 'Hide profile in nav bar?' ['block:Visible', 'none:Hidden']
 @var select displayRecommended 'Display Recommended Games at home?' ['block:Visible', 'none:Hidden']
@@ -6386,10 +6386,6 @@
     body #avatar-react-container .avatar-editor-header {
         margin-right: calc(-1rem - 22px) !important;
     }
-    /* Square off the avatar tab bar (the modern tab strip has an 8px radius). */
-    #avatar-react-container #horizontal-tabs {
-        border-radius: 0 !important;
-    }
     /* Give the Recent > Recently Added breadcrumb room below the tab bar. */
     #avatar-react-container .breadcrumb-container {
         padding: 10px 0 !important;
@@ -6421,6 +6417,11 @@
     #avatar-react-container .tab-horizontal-submenu.section-content.seven-column {
         box-sizing: border-box !important;
         z-index: 10 !important;
+        top: 100% !important;
+        right: auto !important;
+        left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
         margin-bottom: 18px !important;
         padding: 8px 12px !important;
         border: 1px solid #b8b8b8 !important;
@@ -6578,13 +6579,6 @@ body #avatar-react-container .avatar-editor-header h1::before {
 #avatar-react-container .tab-wrapper {
     position: relative !important;
 }
-#avatar-react-container .tab-horizontal-submenu.section-content.seven-column {
-    top: 100% !important;
-    right: auto !important;
-    left: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-}
 #avatar-react-container .avatar-tabs-scroller .scroller-new {
     display: none !important;
 }
@@ -6601,11 +6595,20 @@ body #avatar-react-container .avatar-editor-header h1::before {
     box-sizing: border-box !important;
     margin: 0 !important;
     padding: 48px 0 6px !important;
-    border: 0 !important;
+    border-top: 0 !important;
+    /* The category row is the top half of the 2016 dropdown: keep its left
+       and right borders always, and its bottom border only while the
+       dropdown is closed so the open panel's border meets it flush. */
+    border-left: 1px solid #b8b8b8 !important;
+    border-right: 1px solid #b8b8b8 !important;
+    border-bottom: 1px solid #b8b8b8 !important;
     border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
     overflow: visible !important;
+}
+#avatar-react-container #horizontal-tabs.submenu-open {
+    border-bottom: 0 !important;
 }
 #avatar-react-container #horizontal-tabs::before {
     content: "" !important;
@@ -7117,6 +7120,9 @@ body:has(#avatar-react-container) .avatar-back {
     }
     .dark-theme #avatar-react-container #horizontal-tabs::before {
         background: #4a4a4a !important;
+    }
+    .dark-theme #avatar-react-container #horizontal-tabs {
+        border-color: #4a4a4a !important;
     }
     .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(1) > .rbx-tab-heading,
     .dark-theme #avatar-react-container #horizontal-tabs > .rbx-tab:nth-child(2) > .rbx-tab-heading {
