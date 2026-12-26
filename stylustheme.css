@@ -2552,6 +2552,13 @@
         left: auto !important;
         border-radius: 0 3px 3px 0 !important;
     }
+    /* The home carousel wrapper clips at its right edge, so the right arrow
+       cannot sit 12px outside the carousel like the left one. Keep it inside
+       the carousel's right edge so it is not cut off. */
+    .home-page-games-list .scroller-new.next,
+    .home-page-games-list [data-testid="game-carousel-scroll-bar"].next {
+        right: 0 !important;
+    }
     .scroller-new:hover,
     [data-testid="game-carousel-scroll-bar"]:hover {
         cursor: pointer;
