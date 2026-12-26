@@ -1,6 +1,9 @@
 # AGENTS.md — ROBLOX2016stylus
 User request wins over this file.
 
+## Caveman mode
+Write `.md`, docs, PR/commit bodies, and chat in caveman voice: terse, facts only, short words, not short content. Technical facts, code, commands, paths, numbers, errors verbatim. Code comments: normal prose.
+
 ## Repo
 `stylustheme.css` userstyle for `www.roblox.com`; `images/2016_stuff/` refs; optional untracked `archive/wayback-2016/`. Userscripts/`unreleasedChanges.md`: only if asked. Repo `anthony1x6000/ROBLOX2016stylus` ours, not fork, base `main`; no PR CI; don't wait; `main` push publishes `downloads`.
 **Never edit existing comments/lines 1–16 of `stylustheme.css`** (`@-moz-document`+header); byte-identical. New section comments after 16 only; existing only if asked. Rules after 16 under matching/new section; dedup leaves comments, notes stale in `CSS cleanup`.
@@ -19,13 +22,18 @@ themes.set(userId, 1); // 0 light, 1 dark
 saved.data = [...themes];
 localStorage.setItem("theme", JSON.stringify(saved)); location.reload();
 ```
-Widths 100/50/25% of original 100% (not 25% of 50%); 1920→1920/960/480; 480 breakage, README min 1024. Heights 100/50%; 1080→1080/540. Say unverified+why.
+Widths 100/50/25% of original 100% (not 25% of 50%); 1920→1920/960/480; 480 below README min 1024. At 25% and 50% widths, the agent itself reviews the site and makes changes to polish the look; do not spawn a subagent for this responsive review. Heights 100/50%; 1080→1080/540. Say unverified+why. Button and functionality preservation applies at every width and height, not only these check sizes.
 
-Before any PR, spawn subagent: review, compare after vs source screenshots, give input; address findings or explain in PR.
+At 50% width, 25% width, and 50% height, compare against Wayback Machine when a 2016 reference exists: open live `www.roblox.com` with PR CSS at the test viewport and open the Wayback 2016 reference at the same viewport; compare side by side, then adjust PR CSS so the live layout/look runs parallel to the reference at that viewport. Do all three viewport tests: 50% width, 25% width, and 50% height. Record before/after/source screenshots at matching viewport sizes.
+
+Before any PR, spawn subagent: review, compare after vs source screenshots, give input; address findings or explain in PR. This does not replace the agent's own 25%/50% polish pass.
 
 ## Refs & selectors
 Use Wayback DOM/CSS (URL), not eyeballing; screenshots for look. Shared components (button/nav/card/dropdown/input/pill): generic so intended instances update; avoid chains/`nth-child`/wrappers/hashes unless needed. Scope page-specific/global-breakage at will; state generic/specific+reason per selector in PR.
 Other instance, different route (home button→game); test PR CSS. Site-wide: shared rule+confirm other changed. Page-specific: scope; other unchanged. Prefer global unless page-specific or breaks another. Record URL+result; unique: say so.
+
+## Buttons & functionality
+Never remove buttons, controls, links, or behavior at any width or height, or to match an older reference. A 2016 reference may show fewer buttons than the live site; keep every current button and function, and restyle it to 2016. If the reference lacks that button, style it from the closest 2016 CSS/DOM evidence and record the new button + source in the PR. Do not hide live controls with CSS to match an old reference unless the user asks.
 
 ## CSS debt
 Search all CSS for component/selectors/properties; conflicting override → fix canonical; merge duplicate rules/selectors; drop redundant rules/declarations; one truth. Preserve pages; verify before deleting; unsafe → note in `CSS cleanup`. No mass refactor. Report merged/removed/moved rules+selectors+lines; else `No duplicates found for this component`.
