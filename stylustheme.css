@@ -5845,8 +5845,8 @@
     .user-profile-header-info .flex.flex-col.min-width-0 {
         margin-top: 10px !important;
     }
-    /* 2016 OBC icon next to the display name. */
-    .user-profile-header-info .text-heading-large::after {
+    /* 2016 OBC icon next to the display name, only for Roblox Plus (premium) users. */
+    .user-profile-header-info .items-center.gap-xsmall.flex.min-width-0:has(.icon-regular-roblox-plus) .text-heading-large::after {
         content: "" !important;
         display: inline-block !important;
         width: 16px !important;
@@ -5986,10 +5986,12 @@
         align-self: start !important;
         background: transparent !important;
         box-shadow: none !important;
-        padding: 0 0 0 179px !important;
+        padding: 0 0 0 157px !important;
         box-sizing: border-box !important;
-        margin: 94px 0 0 0 !important;
+        margin: 108px 0 0 0 !important;
         gap: 32px !important;
+        height: auto !important;
+        line-height: 20px !important;
     }
     .user-profile-header > .flex-nowrap.gap-small.flex a {
         height: auto !important;
@@ -5999,6 +6001,7 @@
         color: #b8b8b8 !important;
         font-size: 16px !important;
         font-weight: 400 !important;
+        line-height: 20px !important;
         opacity: 1 !important;
     }
     .user-profile-header > .flex-nowrap.gap-small.flex a > div:first-child {
@@ -6009,6 +6012,7 @@
         color: #b8b8b8 !important;
         font-size: 16px !important;
         font-weight: 400 !important;
+        line-height: 20px !important;
     }
     /* About panel (the status text) */
     .user-profile-header > div:nth-child(3) {
@@ -6497,13 +6501,13 @@
         .user-profile-header-info {
             flex-direction: column !important;
             align-items: center !important;
-            gap: 8px !important;
+            gap: 12px !important;
             height: auto !important;
         }
         .user-profile-header-info > div:first-child {
             flex-direction: column !important;
             align-items: center !important;
-            gap: 8px !important;
+            gap: 12px !important;
         }
         .user-profile-header-info .user-profile-header-details-avatar-container {
             width: 102px !important;
@@ -6516,17 +6520,17 @@
         .user-profile-header > .flex-nowrap.gap-small.flex {
             grid-row: auto !important;
             margin: 0 !important;
-            padding: 0 15px 15px 15px !important;
+            padding: 10px 15px 15px 15px !important;
             background: #fff !important;
-            box-shadow: 0 1px 4px 0 rgba(25,25,25,0.3) !important;
+            box-shadow: none !important;
             gap: 20px !important;
             justify-content: center !important;
         }
         .user-profile-header > .buttons-show-on-mobile {
             align-items: stretch !important;
-            padding: 0 15px 15px !important;
+            padding: 10px 15px 15px !important;
             background: #fff !important;
-            box-shadow: 0 1px 4px 0 rgba(25,25,25,0.3) !important;
+            box-shadow: none !important;
         }
         .user-profile-header > .buttons-show-on-mobile > div {
             width: 100% !important;
@@ -6540,11 +6544,11 @@
         .user-profile-header > .buttons-show-on-mobile .button-container a.foundation-web-button {
             flex: 1 1 0 !important;
         }
-        .user-profile-header > .buttons-show-on-mobile .button-container button + button {
+        .user-profile-header > .buttons-show-on-mobile .button-container button:first-child {
             border-left: 0 !important;
         }
         .user-profile-header > .buttons-show-on-mobile .button-container + div {
-            top: 124px !important;
+            top: 12px !important;
             right: 12px !important;
         }
         .profile-currently-wearing .css-1jynqc0-carouselContainer {
