@@ -3,7 +3,7 @@
 @namespace      Userstyle
 @author         anthony1x6000
 @description    Userstyle that changes the look of ROBLOX to be more faithful to what it would look like in 2016.
-@version        12.26.2026.1798265599
+@version        12.26.2026.1798266003
 @license        MIT License
 @var select profileVis 'Hide profile in nav bar?' ['block:Visible', 'none:Hidden']
 @var select displayRecommended 'Display Recommended Games at home?' ['block:Visible', 'none:Hidden']
@@ -2563,6 +2563,13 @@
         right: -12px !important;
         left: auto !important;
         border-radius: 0 3px 3px 0 !important;
+    }
+    /* The home carousel wrapper clips at its right edge, so the right arrow
+       cannot sit 12px outside the carousel like the left one. Keep it inside
+       the carousel's right edge so it is not cut off. */
+    .home-page-games-list .scroller-new.next,
+    .home-page-games-list [data-testid="game-carousel-scroll-bar"].next {
+        right: 0 !important;
     }
     .scroller-new:hover,
     [data-testid="game-carousel-scroll-bar"]:hover {
