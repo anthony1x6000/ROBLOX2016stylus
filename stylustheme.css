@@ -6444,6 +6444,32 @@
     #avatar-react-container .avatar-editor-header a.foundation-web-button [data-testid="foundation-web-state-layer"] {
         background: none !important;
     }
+    /* 2016 "Get More" button: the avatar page's green, for every .btn-more. */
+    .btn-more {
+        background-color: #02b757 !important;
+        border: 1px solid #02b757 !important;
+        border-radius: 3px !important;
+        color: #fff !important;
+    }
+    .btn-more span {
+        color: #fff !important;
+    }
+    .btn-more [data-testid="foundation-web-state-layer"] {
+        background: none !important;
+    }
+    .btn-more:hover,
+    .btn-more:focus,
+    .btn-more:active {
+        background-color: #3fc679 !important;
+        border-color: #3fc679 !important;
+        color: #fff !important;
+    }
+    .btn-more[aria-disabled="true"],
+    .btn-more.disabled {
+        background-color: #a3e2bd !important;
+        border-color: #a3e2bd !important;
+        color: #fff !important;
+    }
     /* Avatar tab dropdowns follow the 2016 customizer's category links: a flat
        white square panel holding regular-weight blue links, with the selected
        category on a square light-grey block instead of the modern pill. */
