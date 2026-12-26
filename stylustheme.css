@@ -3443,6 +3443,97 @@
     {
         background-color: transparent
     }
+    /* 2016 inventory Recommended: six 16.6% items with 1% padding and 110px
+       thumbs, so the last card and its shadow stay inside the slider. */
+    .recommendations-container .recommended-item {
+        width: 16.6% !important;
+        padding: 1% 1% 12px !important;
+        box-sizing: border-box !important;
+    }
+    .recommendations-container .recommended-item .item-card-container.recommended-item-link {
+        width: 100% !important;
+        min-width: 123px !important;
+        height: auto !important;
+        padding: 5px !important;
+        margin: 0 auto !important;
+        background-color: #fff !important;
+        box-shadow: 0 1px 3px rgba(150,150,150,0.74) !important;
+        border-radius: 3px !important;
+    }
+    .recommendations-container .recommended-item .item-card-container.recommended-item-link:hover {
+        box-shadow: 0 1px 6px 0 #757575 !important;
+    }
+    .recommendations-container .recommended-item .item-card-thumb-container {
+        width: 110px !important;
+        height: 110px !important;
+        margin: 0 auto !important;
+        border-bottom: 1px solid #f2f2f2 !important;
+    }
+    .recommendations-container .recommended-item .item-card-thumb,
+    .recommendations-container .recommended-item .item-card-thumb img {
+        width: 110px !important;
+        height: 110px !important;
+    }
+    .recommendations-container .recommended-item .item-card-name.recommended-name {
+        padding-top: 5px !important;
+    }
+    .recommendations-container .recommended-item .item-card-creator.recommended-creator {
+        padding-top: 5px !important;
+    }
+    .recommendations-container .recommended-item .item-card-price {
+        color: #02b757 !important;
+        padding-top: 5px !important;
+        line-height: 1.7em !important;
+    }
+    @media (max-width: 1024px) {
+        .recommendations-container .recommended-item {
+            width: 25% !important;
+        }
+        .recommendations-container .recommended-items {
+            height: auto !important;
+            overflow: visible !important;
+            white-space: normal !important;
+        }
+    }
+    @media (max-width: 767px) {
+        .recommendations-container .recommended-item {
+            width: 16.6% !important;
+            padding: 1% .5% 12px !important;
+        }
+        .recommendations-container .recommended-item .item-card-container.recommended-item-link {
+            min-width: 100% !important;
+        }
+        .recommendations-container .recommended-item .item-card-thumb-container {
+            width: 100% !important;
+            height: auto !important;
+        }
+        .recommendations-container .recommended-item .item-card-thumb,
+        .recommendations-container .recommended-item .item-card-thumb img {
+            width: 100% !important;
+            height: auto !important;
+            min-height: 80px !important;
+            min-width: 80px !important;
+        }
+        .recommendations-container .recommended-items {
+            width: 150% !important;
+            white-space: nowrap !important;
+        }
+        .recommendations-container .recommended-items-slider {
+            overflow-x: scroll !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+        .recommendations-container .recommended-items-slider.recommended-four-items {
+            overflow-x: hidden !important;
+        }
+    }
+    @media (max-width: 479px) {
+        .recommendations-container .recommended-items {
+            width: 200% !important;
+        }
+        .recommendations-container .recommended-items-slider.recommended-three-items {
+            overflow-x: hidden !important;
+        }
+    }
 
     .light-theme #nav-home:hover
     {
@@ -5251,6 +5342,16 @@
     }
     .dark-theme .item-card-container .item-card-equipped {
         background: none;
+    }
+    .dark-theme .recommendations-container .recommended-item .item-card-container.recommended-item-link {
+        background-color: #2d2d2d !important;
+        box-shadow: none !important;
+    }
+    .dark-theme .recommendations-container .recommended-item .item-card-container.recommended-item-link:hover {
+        box-shadow: none !important;
+    }
+    .dark-theme .recommendations-container .recommended-item .item-card-thumb-container {
+        border-bottom-color: #4a4a4a !important;
     }
     .dark-theme .avatar-container .avatar-card-image, .dark-theme .avatar-container img, .dark-theme .asset-thumb-container, .dark-theme .thumbnail-2d-container, .dark-theme .icon-default-placeholder, .dark-theme .icon-placeholder-asset, .dark-theme .icon-placeholder-avatar-fullbody, .dark-theme .icon-placeholder-avatar-headshot, .dark-theme .icon-placeholder-game {
         background: none !important;
