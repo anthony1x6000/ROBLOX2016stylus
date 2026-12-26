@@ -3,7 +3,7 @@
 @namespace      Userstyle
 @author         anthony1x6000
 @description    Userstyle that changes the look of ROBLOX to be more faithful to what it would look like in 2016.
-@version        12.26.2026.1798265462
+@version        12.26.2026.1798265599
 @license        MIT License
 @var select profileVis 'Hide profile in nav bar?' ['block:Visible', 'none:Hidden']
 @var select displayRecommended 'Display Recommended Games at home?' ['block:Visible', 'none:Hidden']
@@ -6346,17 +6346,17 @@
         font-weight: 500 !important;
     }
     /* The offline card uses text buttons rather than the in-game action row;
-       give those the same 2016 blue link treatment. */
+       keep those labels black like the 2016 card. */
     [role="dialog"] .friend-tile-dropdown .friend-tile-dropdown-button {
         background-color: transparent !important;
-        color: #00a2ff !important;
+        color: #191919 !important;
         font-size: 14px !important;
         font-weight: 500 !important;
         line-height: 100% !important;
     }
     [role="dialog"] .friend-tile-dropdown .friend-tile-dropdown-button:hover,
     [role="dialog"] .friend-tile-dropdown .friend-tile-dropdown-button:focus-visible {
-        color: #00b0ff !important;
+        color: #191919 !important;
     }
 
     /* Avatar editor catalog, restyled after the 2016 Avatar Customizer
