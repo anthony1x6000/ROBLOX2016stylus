@@ -3124,7 +3124,6 @@
         background-color: #00a2ff;
     border-color: #00a2ff;
     color: #fff;
-    border-radius: 1px;
     }
 
     /* Game page tabs (About / Store / Servers) heading fix */
@@ -3250,15 +3249,7 @@
     {
             background: #fff;
         border: 1px solid #b8b8b8;
-        border-radius: 1px;
         color: #606162;
-    }
-
-    .light-theme .avatar-card-btns .accept-friend:focus, .light-theme .avatar-card-btns .accept-friend:hover
-    {
-        background-color: #00a2ff;
-        border: 1px solid #00a2ff;
-        color: #fff;
     }
 
     .light-theme .btn-control-md
@@ -3796,8 +3787,14 @@
     }
 
     .accept-friend.btn-cta-md.btn-min-width {
-        border-radius: 4px;
-
+        border-radius: 2px;
+    }
+    /* 2016 accept button: blue hover/focus for every accept button. */
+    .accept-friend:hover,
+    .accept-friend:focus {
+        background-color: #32b5ff !important;
+        border-color: #32b5ff !important;
+        color: #fff !important;
     }
 
     /* roblox powering imagination chat & party */ 
