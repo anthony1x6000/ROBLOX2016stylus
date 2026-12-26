@@ -6292,10 +6292,13 @@
     [role="dialog"] .friend-tile-dropdown [data-testid="foundation-web-state-layer"] {
         display: none !important;
     }
-    [role="dialog"] .friend-tile-dropdown .friend-tile-game-name {
+    [role="dialog"] .friend-tile-dropdown .friend-tile-game-name,
+    [role="dialog"] .friend-tile-dropdown .text-title-medium {
         font-weight: 400 !important;
     }
-    [role="dialog"] .friend-tile-dropdown a[href*="/games/"] > span.shrink-0 {
+    [role="dialog"] .friend-tile-dropdown a[href*="/games/"] > span.shrink-0,
+    [role="dialog"] .friend-tile-dropdown a[href*="/games/"] span.thumbnail-2d-container,
+    [role="dialog"] .friend-tile-dropdown a[href*="/games/"] img {
         border-radius: 0 !important;
     }
     [role="dialog"] .friend-tile-dropdown .in-game-friend-card-actions > button,
