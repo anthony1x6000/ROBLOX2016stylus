@@ -7130,4 +7130,37 @@ body:has(#avatar-react-container) .avatar-back {
     .dark-theme #avatar-react-container .redraw-avatar button {
         color: #b8b8b8 !important;
     }
+    /* Left nav */
+    .dark-theme .left-nav {
+        color: #e3e3e3 !important;
+        background-color: #2d2d2d !important;
+        box-shadow: inset -1px 0 0 #4a4a4a, 0 1px 4px 0 rgba(0, 0, 0, 0.4) !important;
+    }
+    .dark-theme .left-nav li > a,
+    .dark-theme .left-nav li > button {
+        color: #e3e3e3 !important;
+    }
+    .dark-theme .left-nav li:first-child .content-emphasis {
+        color: #e3e3e3 !important;
+    }
+    .dark-theme .left-nav li:first-child .content-default {
+        color: #b8b8b8 !important;
+    }
+    .dark-theme .left-nav li:has(.icon-regular-house) > a:hover,
+    .dark-theme .left-nav li:has(.icon-regular-backpack) > a:hover {
+        color: #2ecc71 !important;
+    }
+    .dark-theme .left-nav li:has(.icon-regular-person) > a:hover,
+    .dark-theme .left-nav li:has(.icon-regular-person-standing) > a:hover {
+        color: #ff8c42 !important;
+    }
+    .dark-theme .left-nav li:has(.icon-regular-speech-bubble-align-center) > :is(a, button):hover,
+    .dark-theme .left-nav li:has(.icon-regular-two-people) > :is(a, button):hover,
+    .dark-theme .left-nav li:has(.icon-regular-hand-two-arrows-horizontal) > :is(a, button):hover,
+    .dark-theme .left-nav li:has(.icon-regular-three-people) > :is(a, button):hover,
+    .dark-theme .left-nav li:has(.icon-regular-fountain-pen-nib) > :is(a, button):hover,
+    .dark-theme .left-nav li:has(.icon-regular-building-store) > :is(a, button):hover,
+    .dark-theme .left-nav li:has(.icon-regular-gift-card) > :is(a, button):hover {
+        color: #5eb8ff !important;
+    }
 }
