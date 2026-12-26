@@ -3789,9 +3789,10 @@
     .accept-friend.btn-cta-md.btn-min-width {
         border-radius: 2px;
     }
-    /* 2016 accept button: blue hover/focus for every accept button. */
-    .accept-friend:hover,
-    .accept-friend:focus {
+    /* 2016 accept button: blue hover/focus/active for every accept button. */
+    .light-theme .accept-friend:hover,
+    .light-theme .accept-friend:focus,
+    .light-theme .accept-friend:active {
         background-color: #32b5ff !important;
         border-color: #32b5ff !important;
         color: #fff !important;
