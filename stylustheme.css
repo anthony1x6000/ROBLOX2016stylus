@@ -2583,13 +2583,16 @@
     .games-page-container [data-testid="game-carousel-scroll-bar"] {
         top: 0 !important;
     }
+    /* The games page clip container ends 10px outside the carousel, so the
+       arrows' hover shadow was clipped at the outer edge. Keep the arrows 5px
+       inside the clip edge so the 4px shadow fits. */
     .games-page-container .scroller-new.prev,
     .games-page-container [data-testid="game-carousel-scroll-bar"].prev {
-        left: -10px !important;
+        left: -5px !important;
     }
     .games-page-container .scroller-new.next,
     .games-page-container [data-testid="game-carousel-scroll-bar"].next {
-        right: -10px !important;
+        right: -5px !important;
     }
     .horizontal-scroller .scroller-new,
     .horizontal-scroller [data-testid="game-carousel-scroll-bar"] {
