@@ -49,6 +49,18 @@ Rules for every agent working in this repo. Read first. Direct user request wins
   | --- | --- | --- | --- |
 
 - Check light theme. Check dark theme too when colors or surfaces change.
+- For dark mode testing, switch the live Roblox theme from the browser console:
+
+  ```js
+  const saved = JSON.parse(localStorage.getItem("theme"));
+  const themes = new Map(saved.data);
+  themes.set(99300139, 1); // 0 = light, 1 = dark; replace 99300139 with the signed-in userId
+  saved.data = [...themes];
+  localStorage.setItem("theme", JSON.stringify(saved));
+  location.reload();
+  ```
+
+  `99300139` is the Roblox userId. Use the signed-in account's userId. Set the value to `0` to return to light mode. Run this only on the live tab you are testing; never in a screenshot-only or unrelated tab.
 - Check layout at 1024 px and 1440/1920 px when width, height, overflow, or spacing changes.
 - State anything not verified and why (for example, opening a panel would mark real notifications read).
 - Do not claim verification you did not do.
