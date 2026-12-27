@@ -3435,11 +3435,19 @@
         background-color: transparent
     }
     /* 2016 inventory Recommended: six 16.6% items with 1% padding and 110px
-       thumbs, so the last card and its shadow stay inside the slider. */
+       thumbs, so the last card and its shadow stay inside the slider. The
+       live React card is 199.6px tall, taller than 2016's 180px list, so let
+       the item and list grow; a fixed 180px list with overflow hidden would
+       clip the card and its in-flow price. */
     .recommendations-container .recommended-item {
         width: 16.6% !important;
+        height: auto !important;
         padding: 1% 1% 12px !important;
         box-sizing: border-box !important;
+    }
+    .recommendations-container .recommended-items {
+        height: auto !important;
+        overflow: visible !important;
     }
     .recommendations-container .recommended-item .item-card-container.recommended-item-link {
         width: 100% !important;
@@ -3475,14 +3483,14 @@
         color: #02b757 !important;
         padding-top: 5px !important;
         line-height: 1.7em !important;
+        position: static !important;
+        height: auto !important;
     }
     @media (max-width: 1024px) {
         .recommendations-container .recommended-item {
             width: 25% !important;
         }
         .recommendations-container .recommended-items {
-            height: auto !important;
-            overflow: visible !important;
             white-space: normal !important;
         }
     }
