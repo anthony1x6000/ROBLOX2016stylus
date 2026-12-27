@@ -3478,6 +3478,7 @@
     }
     .recommendations-container .recommended-item .restriction-icon {
         left: -5px !important;
+        background-position-x: -2px !important;
     }
     .recommendations-container .recommended-item .item-card-name.recommended-name {
         padding-top: 5px !important;
@@ -3492,6 +3493,7 @@
         position: static !important;
         height: auto !important;
         text-align: right !important;
+        justify-content: flex-end !important;
     }
     @media (max-width: 1024px) {
         .recommendations-container .recommended-item {
@@ -4623,6 +4625,15 @@
     }
     .text-overflow.item-card-price {
     height: 100%;
+    }
+    /* Keep the Robux icon and price evenly spaced in every item card. */
+    .item-card-price:has(.icon-robux-16x16) {
+        display: flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+    }
+    .item-card-price .icon-robux-16x16 {
+        margin: 0 !important;
     }
     /* Catalog */
     .text-overflow.item-card-price.font-header-2.text-subheader.ng-scope.margin-top-none, .light-theme .item-card-container .item-card-price {
