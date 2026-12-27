@@ -429,6 +429,21 @@
         white-space: nowrap;
     }
 
+    /* Keep inventory item card titles and creator lines inset like the
+       Recommended cards and catalog captions. */
+    .item-card-link > .item-card-name:not(.recommended-name),
+    .item-card-container > .item-card-label {
+        padding-left: 5px !important;
+    }
+    @media (max-width: 991px) {
+        /* The dark theme keeps the site's 5px card padding at narrow widths,
+           so don't add a second inset to the text. */
+        .dark-theme .item-card-link > .item-card-name:not(.recommended-name),
+        .dark-theme .item-card-container > .item-card-label {
+            padding-left: 0 !important;
+        }
+    }
+
     .light-theme .item-card-container {
         background-color: white !important;
         padding: 0 0 1.8px 0;
