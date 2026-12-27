@@ -3839,8 +3839,6 @@
         overflow: visible !important;
     }
     .catalog-container .search-container .input-group .search-input {
-        border-top-left-radius: 3px;
-        border-bottom-left-radius: 3px;
         left: 1px;
     }
     .icon-search{
@@ -3850,6 +3848,11 @@
 
     input.form-control.input-field { /* changed the border radius of the input fields */ 
         border-radius: 6px !important;
+    }
+    /* 2016 search bars share the tag pills' 2px radius. */
+    input.form-control.input-field.search-input,
+    .search-input {
+        border-radius: 2px !important;
     }
     /* limited label change | IT BROKEY SO I COMMENT OUT
     .icon-limited-label { 
@@ -3989,6 +3992,10 @@
         gap: 6px;
         align-items: center;
     }
+    /* 2016 filter pills share the tag pills' 2px radius. */
+    button.filter-select {
+        border-radius: 2px !important;
+    }
     .filters-container .filter-items-container button.filter-select.btn-primary-md.btn-min-width,
     .light-theme .filters-container .filter-items-container button.filter-select.btn-primary-md.btn-min-width,
     .dark-theme .filters-container .filter-items-container button.filter-select.btn-primary-md.btn-min-width {
@@ -3996,7 +4003,6 @@
         background-color: #fff;
         border: 1px solid #B8B8B8;
         border-color: #B8B8B8;
-        border-radius: 0;
         color: #191919;
         cursor: pointer;
         display: flex;
