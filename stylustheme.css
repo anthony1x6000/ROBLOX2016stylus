@@ -1265,7 +1265,9 @@
         border-bottom-right-radius: 0;
     }
 
-    .game-card-thumb-container:before {
+    .game-card-thumb-container:before,
+    .item-card-thumb-container::before,
+    .thumb-container::before {
         border-radius: 8px;
         position: absolute;
         content: "";
@@ -1275,7 +1277,8 @@
         left: 0;
         /* The 2026 profile CSS chunk re-adds the hover's radial vignette on
            .profile-experiences and .profile-favorite-experiences cards with
-           higher specificity; keep the overlay transparent everywhere. */
+           higher specificity; keep the overlay transparent on every card
+           thumbnail, including Recommended and item cards. */
         background-image: none !important;
         transition: opacity .3s cubic-bezier(0, -0.01, 1, 1);
         opacity: 0 !important;
