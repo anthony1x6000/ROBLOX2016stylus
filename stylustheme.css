@@ -5860,6 +5860,12 @@
         background-position: 0 -86px !important;
         background-repeat: no-repeat !important;
     }
+    /* Keep the live currently-playing card and the header action menu. The
+       site's card-aligned offset pushed Chat/Join below the header. */
+    .user-profile-header-info .buttons-show-on-desktop {
+        position: static !important;
+        top: auto !important;
+    }
     /* Hide the modern @handle and badge icons. */
     .user-profile-header-info .flex.flex-col.min-width-0 > div {
         display: none !important;
@@ -6230,6 +6236,12 @@
         height: auto !important;
         padding: 0 !important;
         gap: 20px !important;
+        /* 2016 clipped a second row with .item-list / .badge-list
+           { overflow: hidden; max-height: 170px }. Wrap instead so every
+           item stays visible and nothing runs off the panel. */
+        flex-wrap: wrap !important;
+        max-height: none !important;
+        overflow: visible !important;
     }
     .profile-store .css-17g81zd-collectionCarouselContainer {
         gap: 9px !important;
@@ -6304,6 +6316,9 @@
         height: auto !important;
         padding: 0 !important;
         gap: 20px !important;
+        flex-wrap: wrap !important;
+        max-height: none !important;
+        overflow: visible !important;
     }
     .profile-collections .css-17g81zd-collectionCarouselContainer {
         gap: 9px !important;
@@ -6380,6 +6395,9 @@
         height: auto !important;
         padding: 0 !important;
         gap: 20px !important;
+        flex-wrap: wrap !important;
+        max-height: none !important;
+        overflow: visible !important;
     }
     .profile-content > .profile-carousel [class*="carouselItem"] {
         width: 140px !important;
@@ -6456,6 +6474,11 @@
         height: auto !important;
         padding: 0 !important;
         gap: 20px !important;
+        /* 2016's .group-list clipped at >991px; wrapping keeps every
+           group link reachable instead of hiding the seventh onward. */
+        flex-wrap: wrap !important;
+        max-height: none !important;
+        overflow: visible !important;
     }
     .profile-communities [class*="carouselItem"] {
         width: 140px !important;
@@ -6522,14 +6545,16 @@
         }
         .profile-store .css-1i465w8-carousel,
         .profile-collections .css-1i465w8-carousel {
-            flex-wrap: wrap !important;
             gap: 0 !important;
-            max-height: none !important;
-            overflow: visible !important;
         }
         .profile-store [class*="carouselItem"],
         .profile-collections [class*="carouselItem"] {
             width: 25% !important;
+        }
+        /* 2016 scrolled the .group-list below 992px instead of wrapping it. */
+        .profile-communities .css-1i465w8-carousel {
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
         }
         .profile-store .item-card,
         .profile-store .item-card-container,
@@ -6542,14 +6567,8 @@
             width: 140px !important;
             margin: 0 auto !important;
         }
-        .profile-communities .css-1i465w8-carousel {
-            overflow-x: auto !important;
-        }
         .profile-content > .profile-carousel .css-1i465w8-carousel {
-            flex-wrap: wrap !important;
             gap: 0 !important;
-            max-height: none !important;
-            overflow: visible !important;
         }
         .profile-content > .profile-carousel [class*="carouselItem"] {
             width: 25% !important;
@@ -6624,8 +6643,8 @@
             display: flex !important;
             flex-wrap: nowrap !important;
             overflow-x: auto !important;
-            height: 95px !important;
-            max-height: 95px !important;
+            height: 100px !important;
+            max-height: 100px !important;
             gap: 10px !important;
             padding: 0 0 0 8px !important;
         }
@@ -6633,11 +6652,6 @@
             flex: 0 0 85px !important;
             width: 85px !important;
             height: 85px !important;
-        }
-        .profile-store .css-1i465w8-carousel,
-        .profile-collections .css-1i465w8-carousel {
-            max-height: none !important;
-            overflow: visible !important;
         }
         .profile-store [class*="carouselItem"],
         .profile-collections [class*="carouselItem"] {
@@ -6662,12 +6676,6 @@
         .profile-collections .item-card-name {
             width: 85px !important;
         }
-        .profile-content > .profile-carousel .css-1i465w8-carousel {
-            flex-wrap: wrap !important;
-            gap: 0 !important;
-            max-height: none !important;
-            overflow: visible !important;
-        }
         .profile-content > .profile-carousel [class*="carouselItem"] {
             width: 33.33333% !important;
         }
@@ -6686,6 +6694,27 @@
             white-space: nowrap !important;
             overflow: hidden !important;
             text-overflow: ellipsis !important;
+        }
+    }
+    /* The 4x85px accoutrements tiles need 85px of visible height; a 100px
+       scroll row leaves that after the 15px scrollbar, while 95px clipped
+       the bottom 5px. At 768-899px the grid stops fitting the half-width
+       panel at most widths, so scroll it like the mobile row and keep the
+       4th column reachable. */
+    @media (min-width: 768px) and (max-width: 899px) {
+        .profile-currently-wearing .css-1i465w8-carousel {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            height: 100px !important;
+            max-height: 100px !important;
+            gap: 10px !important;
+            padding: 0 0 0 8px !important;
+        }
+        .profile-currently-wearing [class*="carouselItem"] {
+            flex: 0 0 85px !important;
+            width: 85px !important;
+            height: 85px !important;
         }
     }
     @media (max-width: 543px) {
