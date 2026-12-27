@@ -4631,6 +4631,7 @@
         display: flex !important;
         align-items: center !important;
         gap: 4px !important;
+        height: auto !important;
     }
     .item-card-price .icon-robux-16x16 {
         margin: 0 !important;
