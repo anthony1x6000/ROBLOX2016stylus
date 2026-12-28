@@ -43,12 +43,13 @@ Search all CSS for component/selectors/properties; conflicting override → fix 
 
 ## PR headings (exact order)
 `## What changed`, `## Selectors changed`, `## Component reuse check`, `## CSS cleanup`, `## Previous PR regression check`, `## Before / after / source`, `## Live verification`.
+Proof images: put the before/after/source proof images at the very top of the PR body, before `## What changed`. Keep the seven headings in exact order; `## Before / after / source` keeps the source notes/links and points to the top images.
 
 - **Selectors changed**: every added/changed/removed/merged selector incl. class/ID/attribute/pseudo/comma parts; live URL+line/diff links; table `File | Line(s) | Selector | Before | After | Generic/specific+why | Live URL`.
 - **Component reuse**: `Other page URL | Instance selector | Same component | Result with PR CSS | Evidence`; `Pass`/`Improved`/`Scoped out — other page unchanged`/`No other instance found`.
 - **CSS cleanup**: rules moved/merged/removed+lines+reasons; else `No duplicates found for this component`.
 - **Previous PRs**: All prior PRs (closed too), one row; no grouping/omission. Skip retest only if no shared selector/class/component/page/rule; explain. List `gh pr list --repo anthony1x6000/ROBLOX2016stylus --state all --limit 1000` (paginate)+`git log`; link PR+exact change; recheck URL+selector. Retest overlaps; old fix holds. Table `Prior PR | Link to exact changes | Selector/component | Overlaps? | Recheck URL+selector | Result`; `Pass — old holds`/`Pass — no overlap`/`Fixed here`/`Fail — blocked`+reason. No change link: note+inspect diff.
-- **Before / after / source**: all three per component/view in PR; same page/state/hover/focus/theme/viewport, base branch then PR CSS; Source Wayback screenshot+exact URL (+local `archive/wayback-2016/...`), user screenshot+origin/link, or `images/2016_stuff/...`; none: say so+closest CSS/DOM/evidence; never fabricate. Same crop/zoom; note live diff. Upload images directly into the PR body (GitHub-uploaded attachments, not catbox/external links); never commit images/`.tmp/`.
+- **Before / after / source**: all three per component/view in PR; same page/state/hover/focus/theme/viewport, base branch then PR CSS; Source Wayback screenshot+exact URL (+local `archive/wayback-2016/...`), user screenshot+origin/link, or `images/2016_stuff/...`; none: say so+closest CSS/DOM/evidence; never fabricate. Same crop/zoom; note live diff. Upload images directly into the PR body at the top (GitHub-uploaded attachments, not catbox/external links); never commit images/`.tmp/`.
 - **Live verification**: table; light/dark+width/height checks; other-page check+screenshots+subagent review.
 
 Docs-only PR: CSS/visual subsections say docs-only+source; prior PRs checked for overlap (`<links or "none">`).
