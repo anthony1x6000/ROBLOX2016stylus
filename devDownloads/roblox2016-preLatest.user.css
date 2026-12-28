@@ -3,7 +3,7 @@
 @namespace      Userstyle
 @author         anthony1x6000
 @description    Userstyle that changes the look of ROBLOX to be more faithful to what it would look like in 2016.
-@version        12.28.2026.1798484509
+@version        12.28.2026.1798484527
 @license        MIT License
 @var select profileVis 'Hide profile in nav bar?' ['block:Visible', 'none:Hidden']
 @var select displayRecommended 'Display Recommended Games at home?' ['block:Visible', 'none:Hidden']
@@ -8464,5 +8464,275 @@ body:has(#avatar-react-container) .avatar-back {
     .dark-theme .left-nav li:has(.icon-regular-building-store) > :is(a, button):hover,
     .dark-theme .left-nav li:has(.icon-regular-gift-card) > :is(a, button):hover {
         color: #5eb8ff !important;
+    }
+
+    /* Official Store "You are leaving Roblox" popup: the shared Foundation
+       dialog shell rendered as the 2016 Bootstrap modal from the archived
+       page CSS - .modal-dialog 400px wide, .modal-content square with a
+       1px rgba(0,0,0,.2) border and 0 5px 15px shadow, .modal-header
+       12px 15px + #B8B8B8 rule + 18px/400 h5 (games/develop), .modal-body 14px/1.5 text,
+       .modal-footer centered buttons. 2016 had no dark theme; dark keeps
+       this geometry on the theme's #2d2d2d/#4a4a4a surfaces. */
+    .light-theme .foundation-web-dialog-overlay:has(.left-nav-shop-dialog) {
+        background-color: rgba(0, 0, 0, 0.3) !important;
+    }
+    .foundation-web-dialog-content.left-nav-shop-dialog {
+        width: 400px !important;
+        max-width: calc(100vw - 24px) !important;
+        padding: 0 !important;
+        border: 1px solid rgba(0, 0, 0, 0.2) !important;
+        border-radius: 0 !important;
+        background-color: #ffffff !important;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5) !important;
+        color: #343434 !important;
+        font-family: "Source Sans Pro", Arial, Helvetica, sans-serif !important;
+    }
+    .foundation-web-dialog-content.left-nav-shop-dialog > .foundation-web-dialog-close-container + div {
+        padding: 0 0 15px !important;
+    }
+    .foundation-web-dialog-content.left-nav-shop-dialog h2 {
+        display: block !important;
+        margin: 0 !important;
+        padding: 12px 15px !important;
+        border-bottom: 1px solid #b8b8b8 !important;
+        color: #343434 !important;
+        font-size: 18px !important;
+        font-weight: 400 !important;
+        line-height: 1em !important;
+        text-align: left !important;
+    }
+    .foundation-web-dialog-content.left-nav-shop-dialog p {
+        margin: 0 0 10px !important;
+        padding: 0 15px !important;
+        color: #343434 !important;
+        font-size: 14px !important;
+        font-weight: 400 !important;
+        line-height: 1.5 !important;
+        text-align: left !important;
+    }
+    .foundation-web-dialog-content.left-nav-shop-dialog > .foundation-web-dialog-close-container + div > p:first-of-type {
+        margin-top: 15px !important;
+    }
+    .foundation-web-dialog-content.left-nav-shop-dialog > div:last-child {
+        justify-content: center !important;
+        gap: 5px !important;
+        padding: 15px !important;
+    }
+    /* .btn-primary-md/.btn-control-md/.btn-alert-md: 16px/100% text, 7px
+       padding, 3px radius, 1px border - 32px tall, not the 48px 2026 size. */
+    .foundation-web-dialog-content.left-nav-shop-dialog .foundation-web-button {
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 7px !important;
+        font-size: 16px !important;
+        line-height: 1 !important;
+    }
+    .foundation-web-dialog-content.left-nav-shop-dialog .foundation-web-button span {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    .foundation-web-dialog-content.left-nav-shop-dialog .foundation-web-close-affordance {
+        width: 32px !important;
+        height: 32px !important;
+        padding: 4px !important;
+        border-radius: 0 !important;
+        background-color: transparent !important;
+        color: #000000 !important;
+        opacity: 0.2 !important;
+    }
+    .foundation-web-dialog-content.left-nav-shop-dialog .foundation-web-close-affordance:hover,
+    .foundation-web-dialog-content.left-nav-shop-dialog .foundation-web-close-affordance:focus-visible {
+        opacity: 0.5 !important;
+    }
+    /* 2016's close control has no focus ring; the opacity change above marks focus. */
+    .foundation-web-dialog-content.left-nav-shop-dialog .foundation-web-close-affordance:focus-visible {
+        outline: none !important;
+    }
+    .foundation-web-dialog-content.left-nav-shop-dialog .foundation-web-close-affordance [data-testid="foundation-web-state-layer"] {
+        background-color: transparent !important;
+    }
+
+    /* Shared 2026 Foundation buttons mapped to the 2016 button set:
+       .bg-action-emphasis = .btn-primary-md (#02b757, hover #3FC679),
+       .bg-action-standard = .btn-control-md (white, #B8B8B8 border, #191919),
+       .bg-action-alert = .btn-alert-md (#D86868, hover #E27676). The 2016
+       set is 16px/400, 1px border, 3px radius, hover shadow; only the
+       dialog keeps the 16px/32px size. Kept on the component classes
+       because dialogs, the profile header and other pages reuse them. */
+    .foundation-web-button {
+        border: 1px solid transparent !important;
+        border-radius: 3px !important;
+        font-weight: 400 !important;
+        text-decoration: none !important;
+        text-align: center !important;
+    }
+    .foundation-web-button:is(.bg-action-emphasis, .bg-action-standard, .bg-action-alert) [data-testid="foundation-web-state-layer"] {
+        background-color: transparent !important;
+    }
+    .foundation-web-button.bg-action-emphasis {
+        border-color: #02b757 !important;
+        background-color: #02b757 !important;
+    }
+    .foundation-web-button.bg-action-emphasis,
+    .foundation-web-button.bg-action-emphasis span {
+        color: #ffffff !important;
+    }
+    .foundation-web-button.bg-action-emphasis:hover,
+    .foundation-web-button.bg-action-emphasis:focus,
+    .foundation-web-button.bg-action-emphasis:focus-visible {
+        border-color: #3fc679 !important;
+        background-color: #3fc679 !important;
+        box-shadow: 0 1px 3px rgba(150, 150, 150, 0.74) !important;
+        color: #ffffff !important;
+    }
+    .foundation-web-button.bg-action-emphasis:active {
+        border-color: #3fc679 !important;
+        background-color: #3fc679 !important;
+        box-shadow: none !important;
+        color: #ffffff !important;
+    }
+    .foundation-web-button.bg-action-emphasis:disabled,
+    .foundation-web-button.bg-action-emphasis.disabled,
+    .foundation-web-button.bg-action-emphasis[aria-disabled="true"] {
+        border-color: #a3e2bd !important;
+        background-color: #a3e2bd !important;
+        box-shadow: none !important;
+        color: #ffffff !important;
+        cursor: default !important;
+        opacity: 1 !important;
+    }
+    .foundation-web-button.bg-action-standard {
+        border-color: #b8b8b8 !important;
+        background-color: #ffffff !important;
+    }
+    .foundation-web-button.bg-action-standard,
+    .foundation-web-button.bg-action-standard span {
+        color: #191919 !important;
+    }
+    .foundation-web-button.bg-action-standard:hover,
+    .foundation-web-button.bg-action-standard:focus,
+    .foundation-web-button.bg-action-standard:focus-visible {
+        border-color: #b8b8b8 !important;
+        background-color: #ffffff !important;
+        box-shadow: 0 1px 3px rgba(150, 150, 150, 0.74) !important;
+        color: #191919 !important;
+    }
+    .foundation-web-button.bg-action-standard:active {
+        background-color: #ffffff !important;
+        box-shadow: none !important;
+        color: #191919 !important;
+    }
+    .foundation-web-button.bg-action-standard:disabled,
+    .foundation-web-button.bg-action-standard.disabled,
+    .foundation-web-button.bg-action-standard[aria-disabled="true"] {
+        border-color: #b8b8b8 !important;
+        background-color: #ffffff !important;
+        box-shadow: none !important;
+        color: #b8b8b8 !important;
+        cursor: default !important;
+        opacity: 1 !important;
+    }
+    .foundation-web-button.bg-action-standard:disabled span,
+    .foundation-web-button.bg-action-standard.disabled span,
+    .foundation-web-button.bg-action-standard[aria-disabled="true"] span {
+        color: #b8b8b8 !important;
+    }
+    .foundation-web-button.bg-action-alert {
+        border-color: #d86868 !important;
+        background-color: #d86868 !important;
+    }
+    .foundation-web-button.bg-action-alert,
+    .foundation-web-button.bg-action-alert span {
+        color: #ffffff !important;
+    }
+    .foundation-web-button.bg-action-alert:hover,
+    .foundation-web-button.bg-action-alert:focus,
+    .foundation-web-button.bg-action-alert:focus-visible {
+        border-color: #e27676 !important;
+        background-color: #e27676 !important;
+        box-shadow: 0 1px 3px rgba(150, 150, 150, 0.74) !important;
+        color: #ffffff !important;
+    }
+    .foundation-web-button.bg-action-alert:active {
+        border-color: #e27676 !important;
+        background-color: #e27676 !important;
+        box-shadow: none !important;
+        color: #ffffff !important;
+    }
+    .foundation-web-button.bg-action-alert:disabled,
+    .foundation-web-button.bg-action-alert.disabled,
+    .foundation-web-button.bg-action-alert[aria-disabled="true"] {
+        border-color: #d86868 !important;
+        background-color: #d86868 !important;
+        box-shadow: none !important;
+        color: #ffffff !important;
+        cursor: default !important;
+        opacity: 1 !important;
+    }
+
+    /* Dark theme: keep the 2016 green/red buttons, move the white control
+       button onto the theme's dark surfaces. */
+    .dark-theme .foundation-web-dialog-content.left-nav-shop-dialog {
+        border-color: #4a4a4a !important;
+        background-color: #2d2d2d !important;
+        color: #e3e3e3 !important;
+    }
+    .dark-theme .foundation-web-dialog-content.left-nav-shop-dialog h2 {
+        border-bottom-color: #4a4a4a !important;
+        color: #e3e3e3 !important;
+    }
+    .dark-theme .foundation-web-dialog-content.left-nav-shop-dialog p {
+        color: #e3e3e3 !important;
+    }
+    .dark-theme .foundation-web-dialog-content.left-nav-shop-dialog .foundation-web-close-affordance {
+        color: #e3e3e3 !important;
+    }
+    .dark-theme .foundation-web-button.bg-action-standard {
+        border-color: #4a4a4a !important;
+        background-color: #2d2d2d !important;
+    }
+    .dark-theme .foundation-web-button.bg-action-standard,
+    .dark-theme .foundation-web-button.bg-action-standard span {
+        color: #e3e3e3 !important;
+    }
+    .dark-theme .foundation-web-button.bg-action-standard:hover,
+    .dark-theme .foundation-web-button.bg-action-standard:focus,
+    .dark-theme .foundation-web-button.bg-action-standard:focus-visible {
+        border-color: #4a4a4a !important;
+        background-color: #3d3d3d !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+        color: #e3e3e3 !important;
+    }
+    .dark-theme .foundation-web-button.bg-action-standard:active {
+        background-color: #3d3d3d !important;
+        box-shadow: none !important;
+        color: #e3e3e3 !important;
+    }
+    .dark-theme .foundation-web-button.bg-action-standard:disabled,
+    .dark-theme .foundation-web-button.bg-action-standard.disabled,
+    .dark-theme .foundation-web-button.bg-action-standard[aria-disabled="true"] {
+        border-color: #4a4a4a !important;
+        background-color: #2d2d2d !important;
+        box-shadow: none !important;
+        color: #757575 !important;
+        opacity: 1 !important;
+    }
+    .dark-theme .foundation-web-button.bg-action-standard:disabled span,
+    .dark-theme .foundation-web-button.bg-action-standard.disabled span,
+    .dark-theme .foundation-web-button.bg-action-standard[aria-disabled="true"] span {
+        color: #757575 !important;
+    }
+
+    /* 2016 @media(max-width:767px): .modal-dialog { min-width: 296px;
+       width: 100%; } and h5 { font-size: 16px; }. The overlay's 12px
+       padding plays the role of the 2016 .modal { padding: 12px; }. */
+    @media (max-width: 767px) {
+        .foundation-web-dialog-content.left-nav-shop-dialog {
+            width: 100% !important;
+            min-width: 296px !important;
+        }
+        .foundation-web-dialog-content.left-nav-shop-dialog h2 {
+            font-size: 16px !important;
+        }
     }
 }
