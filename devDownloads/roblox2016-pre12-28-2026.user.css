@@ -3,7 +3,7 @@
 @namespace      Userstyle
 @author         anthony1x6000
 @description    Userstyle that changes the look of ROBLOX to be more faithful to what it would look like in 2016.
-@version        12.28.2026.1798484486
+@version        12.28.2026.1798484509
 @license        MIT License
 @var select profileVis 'Hide profile in nav bar?' ['block:Visible', 'none:Hidden']
 @var select displayRecommended 'Display Recommended Games at home?' ['block:Visible', 'none:Hidden']
@@ -1292,7 +1292,9 @@
         border-bottom-right-radius: 0;
     }
 
-    .game-card-thumb-container:before {
+    .game-card-thumb-container:before,
+    .item-card-thumb-container::before,
+    .thumb-container::before {
         border-radius: 8px;
         position: absolute;
         content: "";
@@ -1300,9 +1302,13 @@
         right: 0;
         bottom: 0;
         left: 0;
-        background: radial-gradient(transparent,rgba(0, 0, 0, 0));
+        /* The 2026 profile CSS chunk re-adds the hover's radial vignette on
+           .profile-experiences and .profile-favorite-experiences cards with
+           higher specificity; keep the overlay transparent on every card
+           thumbnail, including Recommended and item cards. */
+        background-image: none !important;
         transition: opacity .3s cubic-bezier(0, -0.01, 1, 1);
-        opacity: 0;
+        opacity: 0 !important;
     }
 
     .light-theme .section-content.remove-panel {
@@ -2668,6 +2674,26 @@
     .search-pill-carousel-container [data-testid="game-carousel-scroll-bar"] {
         height: 32px !important;
     }
+    /* The 2026 tag pills are radius-circle (9999px); 2016 tags share the
+       game cards' 3px radius. */
+    .search-pill-carousel-container button {
+        border-radius: 3px !important;
+    }
+    /* Center the old sprite chevron in the tag carousel bar instead of
+       relying on the sprite's -1px/top-margin nudge. */
+    .search-pill-carousel-container .scroller .arrow,
+    .search-pill-carousel-container [data-testid="game-carousel-scroll-bar"] .arrow {
+        inset: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    .search-pill-carousel-container .scroller .arrow .icon-games-carousel-right,
+    .search-pill-carousel-container [data-testid="game-carousel-scroll-bar"] .arrow .icon-games-carousel-right {
+        position: static !important;
+        top: auto !important;
+        margin: 0 !important;
+    }
     /* ======= End of SCROLLER / CAROUSEL BUTTONS ======= */
     .col-xs-12.home-header .avatar.avatar-headshot-lg .avatar-card-image, .col-xs-12.home-header .avatar.avatar-headshot-lg .avatar-card-image:hover {
     box-shadow: none !important;
@@ -2818,13 +2844,6 @@
 
 
     .game-card-container thumbnail-2d .game-card-thumb, .game-card-thumb-container .game-card-thumb
-    {
-        border-radius: 0px;
-    }
-
-
-
-    .game-card-thumb-container:before
     {
         border-radius: 0px;
     }
