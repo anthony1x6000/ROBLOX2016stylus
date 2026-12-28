@@ -7,14 +7,14 @@ Write `.md`, docs, PR/commit bodies, and chat in caveman voice: terse, facts onl
 ## Repo
 `stylustheme.css` userstyle for `www.roblox.com`; `images/2016_stuff/` refs; optional untracked `archive/wayback-2016/`. Userscripts/`unreleasedChanges.md`: only if asked. Repo `anthony1x6000/ROBLOX2016stylus` ours, not fork, default branch `main`; no PR CI; don't wait; `main` push publishes `downloads`.
 **Never edit existing comments/lines 1–16 of `stylustheme.css`** (`@-moz-document`+header); byte-identical. New section comments after 16 only; existing only if asked. Rules after 16 under matching/new section; dedup leaves comments, notes stale in `CSS cleanup`.
-Never merge PRs (overrides auto-merge): no `gh pr merge`/auto-merge/`main` push; PRs stay open. Local merge of `origin/main` is allowed; retarget a stacked PR only after the user/external merge of its base PR.
-Up to date: before any edit, `git fetch origin`; ensure branch includes latest `origin/main` (rebase or local merge of `origin/main`; this is not a PR merge). Never edit stale main. For stacked PR, update the base PR first.
-Stack PRs: first PR in chain bases on `main`; stacked PR base = most recent open PR branch, not `main`. Branch from that PR head. After the user/external merge of the base PR, rebase/retarget to `main`.
-Worktree: `git fetch origin`; first PR: `git worktree add .worktrees/<topic> -b <topic> origin/main`; stacked PR: `git worktree add .worktrees/<topic> -b <topic> <most-recent-PR-branch>`; never edit main. Artifacts `.worktrees/<topic>/.tmp/`; never commit `.tmp/`/images; exclude both.
-Author+`Co-Authored-By: <harness> <model> <email>`. Push; `gh pr create --repo anthony1x6000/ROBLOX2016stylus --base <most-recent-PR-branch> --body-file <file>`; first PR uses `main`; report URL.
+Never merge PRs (overrides auto-merge): no `gh pr merge`/auto-merge/`main` push; PRs stay open. Local merge of `origin/main` is allowed; retarget a legacy stacked PR only after the user/external merge of its base PR.
+Up to date: before any edit, `git fetch origin`; ensure branch includes latest `origin/main` (rebase or local merge of `origin/main`; this is not a PR merge). Never edit stale main. For a legacy stacked PR, update the base PR first.
+All PRs base on `main` and merge into `main`. Do not stack PRs on open PR branches. Legacy stacked PRs opened before this rule keep their base until the base PR merges, then rebase/retarget to `main`; do not create new stacks.
+Worktree: `git fetch origin`; `git worktree add .worktrees/<topic> -b <topic> origin/main`; never edit main. Artifacts `.worktrees/<topic>/.tmp/`; never commit `.tmp/`/images; exclude both.
+Author+`Co-Authored-By: <harness> <model> <email>`. Push; `gh pr create --repo anthony1x6000/ROBLOX2016stylus --base main --body-file <file>`; report URL.
 
 ## Live verification (pre-PR)
-Load CSS on `www.roblox.com`; compare the PR base branch vs PR CSS (first PR: `main`; stacked PR: base PR branch). Signed-in pages/snippet need session; none: stop+ask; never claim verified. Table `Selector | Property/metric | base | PR`.
+Load CSS on `www.roblox.com`; compare `main` vs PR CSS (legacy stacked PR: base PR branch). Signed-in pages/snippet need session; none: stop+ask; never claim verified. Table `Selector | Property/metric | base | PR`.
 Light always, dark on color/surface. Run signed-in userId (`localStorage.theme` exists):
 ```js
 const userId = 0; // signed-in Roblox userId
