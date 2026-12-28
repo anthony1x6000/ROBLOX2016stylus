@@ -3,7 +3,7 @@
 @namespace      Userstyle
 @author         anthony1x6000
 @description    Userstyle that changes the look of ROBLOX to be more faithful to what it would look like in 2016.
-@version        12.28.2026.1798483846
+@version        12.28.2026.1798483868
 @license        MIT License
 @var select profileVis 'Hide profile in nav bar?' ['block:Visible', 'none:Hidden']
 @var select displayRecommended 'Display Recommended Games at home?' ['block:Visible', 'none:Hidden']
@@ -3240,6 +3240,13 @@
     .light-theme .menu-vertical .menu-option.active, .light-theme .menu-vertical .menu-option:hover
     {
         box-shadow: inset 4px 0 0 0 #00a2ff
+    }
+    /* The 2026 ::before bar replaces the inset shadow; keep the 2016 blue. */
+    .light-theme .category-tabs .menu-vertical .menu-option:hover::before,
+    .light-theme .category-tabs .menu-vertical .menu-option:focus::before,
+    .light-theme .category-tabs .menu-vertical .menu-option:active::before,
+    .light-theme .category-tabs .menu-vertical .menu-option.active::before {
+        background-color: #00a2ff !important;
     }
 
     .light-theme .input-group-btn .input-dropdown-btn
