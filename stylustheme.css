@@ -6612,6 +6612,7 @@
         overflow: hidden !important;
         width: 140px !important;
         height: auto !important;
+        flex: 1 1 auto !important;
     }
     .profile-content > .profile-carousel .base-tile-thumbnail {
         width: 140px !important;
@@ -6694,6 +6695,19 @@
         overflow: hidden !important;
         width: 140px !important;
         height: auto !important;
+        flex: 1 1 auto !important;
+    }
+    /* Equalize profile carousel card heights within each row. */
+    .profile-communities [class*="carouselItem"],
+    .profile-content > .profile-carousel [class*="carouselItem"] {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    .profile-communities [class*="carouselItem"] > div,
+    .profile-content > .profile-carousel [class*="carouselItem"] > div {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 1 auto !important;
     }
     .profile-communities .base-tile-thumbnail {
         width: 140px !important;
